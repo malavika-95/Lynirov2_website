@@ -5,7 +5,7 @@ import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import P, LYNIRO, ALTS, ONBOARDING_TOOLS, BLOG_ALT, CHECKED
 
-TODAY = "2026-12-16"
+TODAY = "2026-12-17"
 E = html.escape
 
 def read(p): return open(p, encoding="utf-8").read()
@@ -157,7 +157,7 @@ FIT_TABLE_ROWS = [
     ("Keeps your existing CRM", "Yes, starts from a CSV export", None),
     ("Reads customer replies and acts on them", "Yes (planned)", None),
     ("Buying", "Self-serve, no sales call", None),
-    ("Price", "Planned from $49/month", None),
+    ("Planned price", "Level 1, AI Coordinator: $49/month. Level 2, AI Specialist: $149/month", None),
 ]
 
 # ---------------------------------------------------------------- /vs/<slug>/
@@ -170,16 +170,19 @@ def vs_page(slug):
         sub = f"{n} is a {c['cat'].lower()} built around structured onboarding projects. Lyniro is an AI onboarding manager for small teams: it does the follow-up work alongside your existing CRM, rather than becoming another platform to run."
     else:
         sub = f"{n} is a {c['cat'].lower()} for managing the whole customer lifecycle. Lyniro does one narrower job: it gets new customers from signed to live by doing the onboarding follow-up work for small teams."
-    choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], f"You need {('a full customer portal and project plans' if onboard else 'health scoring, renewals and lifecycle management')} today, not in 2027.", "You're comfortable with a sales-led purchase and onboarding of the tool itself."]
+    choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], f"You need {('a full customer portal and project plans' if onboard else 'health scoring, renewals and lifecycle management')} today, not in 2027.", "You're ready to adopt and set up a full platform."]
+    if slug == "arrows":
+        sub = "Arrows now leads with AI for running sales deals, and its HubSpot marketplace app still offers customer onboarding plans. Lyniro is an AI onboarding manager for small teams: it does the follow-up work after the deal closes, alongside your existing CRM."
+        choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], "HubSpot is your CRM and you want plans visible on its records.", "You need a product that's available today."]
     if slug == "dock": choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], "You want enablement and buyer collaboration more than post-sale onboarding.", "You need a product that's available today."]
     choose_us = ["Your team is small and onboarding more customers than it can personally chase.", "You want to keep your CRM and add an AI that does the follow-up, not adopt a new platform.", "You want to buy self-serve, start with a free trial and pay monthly from a planned $49."]
     rows = [
         ("What it is", LYNIRO["cat"], c["cat"]),
-        ("Main job", "Following up with new customers until they're live", "Revenue enablement for sales teams" if slug == "dock" else ("Running structured onboarding projects" if onboard else "Managing customer health, renewals and growth")),
+        ("Main job", "Following up with new customers until they're live", "Revenue enablement for sales teams" if slug == "dock" else "Running sales deals, plus onboarding plans for HubSpot" if slug == "arrows" else ("Running structured onboarding projects" if onboard else "Managing customer health, renewals and growth")),
         ("AI", "Plans, follow-ups, reply understanding, escalation (planned)", c["ai"]),
-        ("Your CRM", "Works alongside it (CSV import first, sync planned)", "HubSpot-native" if slug == "arrows" else "Integrates; becomes another system your team uses"),
+        ("Your CRM", "Works alongside it (CSV import first, sync planned)", "Works on top of it; onboarding plans need HubSpot" if slug == "arrows" else "Integrates; becomes another system your team uses"),
         ("Buying", "Self-serve, monthly", "See vendor"),
-        ("Pricing", "Planned from $49/month", c["price"]),
+        ("Pricing", "Planned: Level 1 at $49/month, Level 2 at $149/month", c["price"]),
         ("Available", "Early access planned for 2027", "Available now"),
     ]
     trs = "".join(f'<tr><td>{E(a)}</td><td class="lyn">{E(b)}</td><td>{E(d)}</td></tr>' for a, b, d in rows)
@@ -307,7 +310,7 @@ def product_page(slug):
     faqs = [d["q1"],
             ("Do I need to replace my CRM?", "No. Lyniro is designed to work alongside the CRM you already use. At early access you start by importing customers from a CSV export; direct CRM sync is planned."),
             ("Will the AI email my customers without my approval?", "Only if you choose autopilot. In approve-first mode you review every message before it's sent, and every action is recorded in an activity log."),
-            ("What will it cost?", "Planned launch pricing is $49 per month for up to 15 active onboardings and $149 per month for up to 50, each with a 14-day free trial. Pricing may change before launch."),
+            ("What will it cost?", "Planned pricing is $49 per month for Level 1, AI Coordinator, which plans, follows up, reads replies and escalates, and $149 per month for Level 2, AI Specialist, which adds a company knowledge base and an AI that answers customers' routine questions. Both have a planned 14-day free trial. Level 3, AI Implementation Engineer, from $299 per month, is a future idea and is not being built yet. Prices may change before launch."),
             ("When is it available?", "Lyniro is in development, with early access planned for 2027. You can join the early access list without a sales call.")]
     desc = d["sub"][:155].rsplit(" ", 1)[0] + "…" if len(d["sub"]) > 158 else d["sub"]
     crumbs = [("Lyniro", "https://lyniro.com/"), (d["crumb"], f"https://lyniro.com/{path}/")]
@@ -324,7 +327,7 @@ def product_page(slug):
     body = hero(d["crumb"], "For small B2B SaaS onboarding teams", d["h1"], d["sub"],
                 "In development &middot; early access planned for 2027 &middot; planned from $49/month with a 14-day free trial")
     body += f"""<section><div class="sec-inner">
-  <div class="sec-hdr"><h2 class="sec-title">What Lyniro is being built to do</h2><p class="sec-sub">One job: get every new customer from signed to live, without your team chasing.</p></div>
+  <div class="sec-hdr"><h2 class="sec-title">What Lyniro is being built to do</h2><p class="sec-sub">One job: get every new customer from signed to live, without your team chasing. All features below are planned; none is available yet.</p></div>
   <div class="feat-grid">{fg}</div>
 </div></section>
 <section class="sec-bg"><div class="sec-inner">
