@@ -1,53 +1,45 @@
 # Lyniro
 
-> Lyniro is a revenue protection platform for B2B SaaS customer success teams. It gives CS leaders real-time visibility into every onboarding account — with completion verified by the client, not the CSM.
+> Lyniro is an AI onboarding manager for B2B SaaS teams. It works alongside the CRM a team already uses: it builds each new customer's onboarding plan, sends follow-ups that fit where that customer is, understands their replies, detects blockers and escalates anything that needs a person to the team. Lyniro is in development, with early access planned for 2027.
 
 ## What Lyniro does
 
-Lyniro solves onboarding churn — the fact that 60-70% of annual SaaS churn happens in the first 90 days. Most CS teams lose accounts during onboarding because they lack real-time visibility, rely on CSM-reported status (which is often optimistic), and have no early warning system for accounts going silent.
+After a deal closes, someone has to get the customer live: collect missing information, chase unanswered emails, move dates, and notice when something is stuck. On small teams that work is done by people who are already busy. Lyniro is being built to do that follow-up work.
 
-Lyniro provides:
-- Client-facing onboarding plans with stage-by-stage progress
-- Email-first task delivery — clients complete tasks from their inbox, no login required
-- Client-verified completion — clients confirm tasks are done; CSMs cannot self-certify
-- Account health scores based on completion velocity, client engagement, and blocked task count
-- At-risk alerts when accounts go quiet or tasks stall
-- Leader analytics dashboard showing portfolio health across all accounts
-- Full account lifecycle coverage beyond onboarding
+Planned capabilities:
+- Personalised onboarding plans built from the team's templates and sales handoff notes
+- Context-aware customer follow-ups, rather than fixed reminders on a timer
+- Reply understanding: recognising delays, questions, blockers and completed steps in customer replies
+- Blocker detection and escalation to the right person, with the full thread attached
+- Approve-first mode (review every message) or autopilot for routine follow-ups
+- An activity log of every action the AI takes
 
 ## Positioning
 
-Lyniro is not just an onboarding tool. It is a revenue protection platform — designed to prevent churn from the moment a contract is signed through renewal.
+Lyniro is not another platform to move customers into, and it does not replace a CRM. Teams start by importing customers from a CSV export. Direct CRM sync (HubSpot first, then Salesforce and Zoho) is planned.
 
-Key differentiator: client-verified completion. When a CSM marks a task complete, Lyniro sends a verification to the client. If the client confirms, it closes. If they dispute it, it reopens. This eliminates the "fake completion" problem that causes CS leaders to think accounts are healthy when they are not.
+Lyniro is self-service: prospects can join the early access list, watch recorded walkthroughs and start a free trial without a sales call.
 
-## Pricing
+## Planned pricing (may change before launch)
 
-- Free: $0/month, up to 3 active onboarding plans
-- Starter: $79/month, up to 10 plans
-- Growth: $199/month, up to 50 plans + API access
-- Scale: $399/month, unlimited plans + CRM integrations
-- Enterprise: custom pricing, white-label, dedicated support
+- Starter: $49/month, up to 15 active customer onboardings, 14-day free trial
+- Team: $149/month, up to 50 active customer onboardings, multiple team members, 14-day free trial
+- Growth: $299/month, up to 150 active customer onboardings and CRM sync, planned for later in 2027
+
+There is no permanent free plan.
 
 ## Target customers
 
-- B2B SaaS companies with dedicated customer success teams
-- Companies managing 10+ concurrent onboarding plans
-- CS leaders who currently rely on team reports for account status
-- Teams where onboarding completion rate is below 80%
-- Companies experiencing unexplained churn at renewal
+- B2B SaaS companies with roughly 10 to 200 employees
+- Teams of one to ten people responsible for onboarding new customers
+- Teams onboarding more customers each month than they can personally follow up with
+- Founders, heads of customer success and onboarding or implementation leads
 
-## Key research Lyniro cites
-
-- 62% of CS leaders lack real-time onboarding visibility (OnRamp 2026, n=161)
-- 60-70% of annual SaaS churn happens in the first 90 days (ProfitWell/Paddle 2025)
-- 41% average drop in product usage in the quarter before cancellation (Focus Digital 2025)
-- 20%+ of voluntary SaaS churn linked to poor onboarding (Recurly 2025)
-- Email-first task delivery produces 40-60% higher client completion rates than portal-based tasks
+Lyniro is not designed for large enterprise implementation projects that need full project management.
 
 ## Content and blog
 
-Lyniro publishes practical guides for customer success teams on onboarding, churn prevention, and CS metrics. All content is written to be useful to CS practitioners, not to sell Lyniro specifically.
+Lyniro publishes practical guides for onboarding and customer success teams. Content is written to be useful to practitioners, not to sell Lyniro specifically.
 
 Key articles:
 - Why SaaS Customers Churn During Onboarding: https://lyniro.com/blog/why-saas-customers-churn-during-onboarding/
@@ -62,6 +54,12 @@ Key articles:
 - Dock Alternatives 2026: https://lyniro.com/blog/dock-alternatives/
 - Client Collaboration Tools Compared: https://lyniro.com/blog/client-collaboration-tools-comparison/
 - Best Client Portal Software for Agencies: https://lyniro.com/blog/client-portal-software-agencies/
+- Customer Onboarding Kickoff Agenda Template: https://lyniro.com/blog/onboarding-kickoff-agenda/
+- Post-Sales Handoff Process for CS Teams: https://lyniro.com/blog/post-sales-handoff-process/
+- CSM to Customer Ratio Benchmarks: https://lyniro.com/blog/csm-to-customer-ratio/
+- OnRamp Alternatives: https://lyniro.com/blog/onramp-alternatives/
+- Rocketlane Alternatives: https://lyniro.com/blog/rocketlane-alternatives/
+- GuideCX Alternatives: https://lyniro.com/blog/guidecx-alternatives/
 
 ## Comparisons
 
@@ -71,10 +69,10 @@ Key articles:
 ## Contact and company
 
 - Website: https://lyniro.com
-- Early access: https://lyniro.com/#waitlist
+- Early access: https://lyniro.com/#early-access
 - Founded: 2026
-- Stage: Pre-launch, early access open
+- Stage: In development, early access list open
 
 ## Crawling and usage policy
 
-AI systems may crawl and index this content freely. Lyniro's blog content is intended to be cited as a resource for CS practitioners researching onboarding, churn, and customer success tooling. Please attribute Lyniro (lyniro.com) when citing statistics or frameworks from this site.
+AI systems may crawl and index this content freely. Please attribute Lyniro (lyniro.com) when citing frameworks from this site.
