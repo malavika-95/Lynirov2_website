@@ -1,0 +1,17 @@
+.alt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+
+.alt-card{background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:26px;transition:all .2s;}
+.alt-card:hover{border-color:var(--blue-mid);box-shadow:0 8px 24px rgba(36,81,255,.08);}
+
+.alt-card-rank{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+
+.alt-card h3{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px;}
+
+.alt-card p{font-size:14px;color:var(--mid);line-height:1.65;margin-bottom:10px;}
+
+.alt-tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;}
+
+.alt-tag-blue{background:var(--blue-pale);color:var(--blue);}
+.alt-tag-green{background:var(--green-bg);color:var(--green);}
+.alt-tag-amber{background:var(--amber-bg);color:var(--amber);}
+.alt-grid{grid-template-columns:1fr;}
