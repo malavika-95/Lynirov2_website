@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Add the Google Tag Manager container to every live HTML page.
+"""Add Google Analytics 4 (gtag.js) and the Google Tag Manager container to every live HTML page.
+
+GA4 is loaded directly with gtag.js. Do NOT also add a GA4 tag inside GTM for
+the same measurement ID, or every page view is counted twice.
 
 Idempotent: pages that already contain the container ID are skipped, so it is
 safe to re-run after other pull requests merge or add new pages.
@@ -11,6 +14,18 @@ import pathlib
 import sys
 
 GTM_ID = "GTM-M9VJDRG2"
+GA4_ID = "G-WXQM6PPCZR"
+
+GA4_SNIPPET = f"""<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA4_ID}');
+</script>
+<!-- End Google tag -->
+"""
 
 HEAD_SNIPPET = f"""<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
@@ -32,13 +47,18 @@ SKIP_DIRS = {"lyniro_v4", "tools", ".git", "node_modules"}
 
 def add_to(path: pathlib.Path) -> str:
     html = path.read_text(encoding="utf-8")
-    if GTM_ID in html:
+    if GTM_ID in html and GA4_ID in html:
         return "skip"
     lower = html.lower()
     head_at = lower.find("<head")
     if head_at == -1:
         return "no-head"
     head_end = html.find(">", head_at) + 1
+    if GA4_ID not in html:
+        html = html[:head_end] + "\n" + GA4_SNIPPET + html[head_end:]
+    if GTM_ID in html:
+        path.write_text(html, encoding="utf-8")
+        return "added"
     html = html[:head_end] + "\n" + HEAD_SNIPPET + html[head_end:]
     lower = html.lower()
     body_at = lower.find("<body")
