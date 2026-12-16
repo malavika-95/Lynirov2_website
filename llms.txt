@@ -22,9 +22,11 @@ Lyniro is self-service: prospects can join the early access list, watch recorded
 
 ## Planned pricing (may change before launch)
 
-- Starter: $49/month, up to 15 active customer onboardings, 14-day free trial
-- Team: $149/month, up to 50 active customer onboardings, multiple team members, 14-day free trial
-- Growth: $299/month, up to 150 active customer onboardings and CRM sync, planned for later in 2027
+One product with cumulative levels. All features are planned; none is available yet.
+
+- Level 1, AI Coordinator: $49/month. Personalised onboarding plans, milestone and task tracking, contextual follow-ups, reply interpretation, blocker detection, human escalation, approval controls and progress reports. 14-day free trial planned.
+- Level 2, AI Specialist: $149/month. Everything in Level 1 plus a company knowledge base, customer-facing conversational AI, setup guidance, routine question handling, and information collection and validation. 14-day free trial planned.
+- Level 3, AI Implementation Engineer: from $299/month. Future, with no date set. Not being built yet.
 
 There is no permanent free plan.
 
