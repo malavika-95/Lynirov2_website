@@ -208,19 +208,26 @@ def vs_page(slug):
   <div class="sec-hdr ctr"><h2 class="sec-title">Side by side</h2></div>
   <table class="comp-table"><thead><tr><th></th><th class="lyn">Lyniro</th><th>{E(n)}</th></tr></thead><tbody>{trs}</tbody></table>
   <p class="disclose">Vendor details change often. Check <a href="{c['vendor']}" rel="nofollow noopener" style="color:var(--blue);">{E(n)}'s website</a> for current features and pricing.</p>
+  {src_line(c).replace('class="alt-meta"','class="disclose"')}
 </div></section>
 """
     body += faq(faqs) + links(rel) + cta(f"Comparing {E(n)}?", "Join the early access list and we'll send you a recorded walkthrough when Lyniro opens. No sales call.")
     return path, head(path, title_of(path), desc, schema(path, f"Lyniro vs {n}", desc, faqs, crumbs)) + NAV + body + FOOTER
 
 # ---------------------------------------------------------------- /alternatives/<slug>/
+def src_line(prof):
+    srcs = prof.get("sources") or ([prof["vendor"]] if prof.get("vendor") else [])
+    if not srcs: return ""
+    links = " &middot; ".join(f'<a href="{u}" rel="nofollow noopener" style="color:var(--blue);">{E(u.split("//")[1].rstrip("/"))}</a>' for u in srcs)
+    return f'<p class="alt-meta" style="font-size:12px;color:var(--muted);">Source: {links} (checked {CHECKED})</p>'
+
 def card(prof, ours=False, rank=None, vs_slug=None):
     tag = '<span class="alt-tag alt-tag-blue">Our product</span>' if ours else f'<span class="alt-tag alt-tag-green">{E(prof["cat"])}</span>'
     more = f'<p class="alt-meta"><a href="/vs/{vs_slug}/" style="color:var(--blue);font-weight:600;">Lyniro vs {E(prof["name"])} &rarr;</a></p>' if vs_slug and os.path.exists(f"vs/{vs_slug}/index.html") else ""
     return f"""<div class="alt-card{' ours' if ours else ''}"><div class="alt-card-rank">{rank}</div><h3>{E(prof['name'])}</h3>{tag}
 <p style="margin-top:10px;">{E(prof['what'])}</p>
 <p class="alt-meta"><strong>Best for:</strong> {E(prof['best'])}</p>
-<p class="alt-meta"><strong>Pricing:</strong> {E(prof['price'])}</p>{more}</div>
+<p class="alt-meta"><strong>Pricing:</strong> {E(prof['price'])}</p>{src_line(prof)}{more}</div>
 """
 
 def alt_page(slug):
