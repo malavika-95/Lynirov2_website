@@ -11,14 +11,15 @@ Planned capabilities:
 - Context-aware customer follow-ups, rather than fixed reminders on a timer
 - Reply understanding: recognising delays, questions, blockers and completed steps in customer replies
 - Blocker detection and escalation to the right person, with the full thread attached
-- Approve-first mode (review every message) or autopilot for routine follow-ups
+- Routine reminders sent automatically; personalised or sensitive messages need human approval before sending
+- A lightweight customer portal (Level 1) where customers see their tasks and progress and submit information
 - An activity log of every action the AI takes
 
 ## Positioning
 
 Lyniro is not another platform to move customers into, and it does not replace a CRM. Teams start by importing customers from a CSV export. Direct CRM sync (HubSpot first, then Salesforce and Zoho) is planned.
 
-Lyniro is self-service: prospects can join the early access list, watch recorded walkthroughs and start a free trial without a sales call.
+Lyniro is self-service: prospects can join the early access list now, and will be able to watch recorded walkthroughs and start a free trial without a sales call.
 
 ## Planned pricing (may change before launch)
 

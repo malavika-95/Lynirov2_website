@@ -180,7 +180,7 @@ def vs_page(slug):
         ("What it is", LYNIRO["cat"], c["cat"]),
         ("Main job", "Following up with new customers until they're live", "Revenue enablement for sales teams" if slug == "dock" else "Running sales deals, plus onboarding plans for HubSpot" if slug == "arrows" else ("Running structured onboarding projects" if onboard else "Managing customer health, renewals and growth")),
         ("AI", "Plans, follow-ups, reply understanding, escalation (planned)", c["ai"]),
-        ("Your CRM", "Works alongside it (CSV import first, sync planned)", "Works on top of it; onboarding plans need HubSpot" if slug == "arrows" else "Integrates; becomes another system your team uses"),
+        ("Your CRM", "Works alongside it (CSV import first, sync planned)", "Works on top of it; onboarding plans need HubSpot" if slug == "arrows" else "Integrates with it (check the vendor for your CRM)"),
         ("Buying", "Self-serve, monthly", "See vendor"),
         ("Pricing", "Planned: Level 1 at $49/month, Level 2 at $149/month", c["price"]),
         ("Available", "Early access planned for 2027", "Available now"),
@@ -280,8 +280,8 @@ def alt_page(slug):
 PRODUCT = {
  "customer-onboarding-software": dict(crumb="Customer Onboarding Software",
    h1="Customer onboarding software that does the follow-up for you",
-   sub="Lyniro is AI customer onboarding software for small B2B SaaS teams. It builds each customer's onboarding plan, follows up until they're live, reads their replies and escalates blockers, alongside the CRM you already use.",
-   q1=("What is customer onboarding software?", "Customer onboarding software helps a company get new customers from signed contract to live use of the product: planning the steps, collecting information, tracking progress and following up. Lyniro is AI customer onboarding software that does the follow-up work itself and escalates to your team when a person is needed.")),
+   sub="Lyniro is AI customer onboarding software for small B2B SaaS teams, in development. It is being built to plan each customer's onboarding, follow up until they're live, read their replies and escalate blockers, alongside the CRM you already use.",
+   q1=("What is customer onboarding software?", "Customer onboarding software helps a company get new customers from signed contract to live use of the product: planning the steps, collecting information, tracking progress and following up. Lyniro is AI customer onboarding software being built to do the follow-up work itself and escalate to your team when a person is needed.")),
  "saas-onboarding-software": dict(crumb="SaaS Onboarding Software",
    h1="SaaS onboarding software for teams onboarding more customers than they have people",
    sub="Lyniro handles the customer onboarding work after a SaaS deal closes: plans, follow-ups, replies and escalations. It's not an in-app product tour tool. It's an AI onboarding manager working alongside your CRM.",
@@ -292,7 +292,7 @@ PRODUCT = {
    q1=("Who is Lyniro's client onboarding software for?", "B2B software companies with roughly 10 to 200 employees whose onboarding team (often one to ten people) handles more new clients than it can personally chase. It is not designed for agencies' project management or for large enterprise implementations.")),
  "customer-success-software": dict(crumb="Customer Success Software",
    h1="Customer success software that starts where churn starts: onboarding",
-   sub="Lyniro isn't a full customer success platform. It does one part of customer success well: getting new customers live, with an AI that follows up, reads replies and escalates blockers, alongside your CRM.",
+   sub="Lyniro isn't a full customer success platform. It is being built for one part of customer success: getting new customers live, with an AI that follows up, reads replies and escalates blockers, alongside your CRM.",
    q1=("Is Lyniro a customer success platform like Gainsight or ChurnZero?", "No. Full customer success platforms cover health scoring, renewals and the whole lifecycle. Lyniro focuses on onboarding, where many early problems start, and is built for small teams that need that work done rather than another platform to manage. Adoption and renewal features are planned for later.")),
 }
 
@@ -303,13 +303,13 @@ def product_page(slug):
              ("&#128172;", "Reply understanding", "Lyniro reads customer replies and recognises delays, questions, blockers and finished steps, then updates the plan."),
              ("&#128269;", "Blocker detection", "Stuck onboardings surface early, while they're still easy to fix, instead of when the go-live date has passed."),
              ("&#129309;", "Human escalation", "Anything technical, unclear or sensitive goes to the right person on your team with the full thread attached."),
-             ("&#128274;", "You stay in control", "Approve-first or autopilot modes, clear limits and an activity log of every action the AI takes.")]
+             ("&#128274;", "You stay in control", "Routine reminders go out automatically; personalised or sensitive messages wait for your approval. Clear limits and an activity log of every action the AI takes.")]
     fg = "".join(f'<div class="feat-card"><div class="feat-icon">{i}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in feats)
     yes = ["B2B SaaS companies with roughly 10 to 200 employees", "Onboarding teams of one to ten people", "Teams onboarding more customers than they can personally chase", "Founders, heads of customer success and onboarding leads", "Teams that want to keep their CRM"]
     no = ["Large enterprise implementations needing full project management", "Teams that need a full customer success platform today", "In-app product tours and user onboarding", "Agencies managing client projects"]
     faqs = [d["q1"],
             ("Do I need to replace my CRM?", "No. Lyniro is designed to work alongside the CRM you already use. At early access you start by importing customers from a CSV export; direct CRM sync is planned."),
-            ("Will the AI email my customers without my approval?", "Only if you choose autopilot. In approve-first mode you review every message before it's sent, and every action is recorded in an activity log."),
+            ("Will the AI email my customers without my approval?", "Only routine reminders. Lyniro is being designed to send routine reminders automatically, while personalised or sensitive messages wait for your approval. Every action is recorded in an activity log."),
             ("What will it cost?", "Planned pricing is $49 per month for Level 1, AI Coordinator, which plans, follows up, reads replies and escalates, and $149 per month for Level 2, AI Specialist, which adds a company knowledge base and an AI that answers customers' routine questions. Both have a planned 14-day free trial. Level 3, AI Implementation Engineer, from $299 per month, is a future idea and is not being built yet. Prices may change before launch."),
             ("When is it available?", "Lyniro is in development, with early access planned for 2027. You can join the early access list without a sales call.")]
     desc = d["sub"][:155].rsplit(" ", 1)[0] + "…" if len(d["sub"]) > 158 else d["sub"]
@@ -354,3 +354,9 @@ if __name__ == "__main__":
     for path, page in out:
         open(f"{path}/index.html", "w", encoding="utf-8").write(page)
     print(len(out), "pages written")
+    # Re-apply Google Analytics and Tag Manager, which the templates do not include.
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("add_gtm", pathlib.Path(__file__).resolve().parent.parent / "add-gtm.py")
+    add_gtm = importlib.util.module_from_spec(spec); spec.loader.exec_module(add_gtm)
+    for path, _ in out:
+        add_gtm.add_to(pathlib.Path(f"{path}/index.html"))
