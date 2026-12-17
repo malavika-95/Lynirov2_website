@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M9VJDRG2');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WXQM6PPCZR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WXQM6PPCZR');
+</script>
+<!-- End Google tag -->
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Predict SaaS Churn: 8 Signals + Model | Lyniro</title>
@@ -11,7 +29,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Predict SaaS Churn — 8 Signals and a Simple Scoring Model","author":{"@type":"Organization","name":"Lyniro","url":"https://lyniro.com"},"publisher":{"@type":"Organization","name":"Lyniro","logo":{"@type":"ImageObject","url":"https://lyniro.com/favicon.svg"}},"datePublished":"2026-04-28","dateModified":"2026-04-28","description":"8 signals that predict SaaS churn 90+ days out, a weighted scoring model, and response protocols for each signal type.","image":"https://lyniro.com/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you predict SaaS churn?","acceptedAnswer":{"@type":"Answer","text":"Predict SaaS churn by tracking 8 signals across the customer lifecycle: onboarding completion at day 30, days since last client action, first value milestone timing, champion stability, product usage trend, support ticket volume, NPS trajectory, and renewal engagement. Build a weighted scoring model — accounts above 40 points get immediate CSM review, above 60 get CS manager escalation."}},{"@type":"Question","name":"What is the earliest churn signal in SaaS?","acceptedAnswer":{"@type":"Answer","text":"The earliest and strongest churn signal is onboarding completion below 60% at the 30-day mark. This appears in Month 1 and predicts churn at renewal 11 months later with high accuracy. The second earliest is days since last client action exceeding 14 days — which can appear at any point and indicates disengagement before it becomes a decision."}},{"@type":"Question","name":"When is it too late to prevent SaaS churn?","acceptedAnswer":{"@type":"Answer","text":"It is almost never fully 'too late' until the customer has explicitly cancelled, but intervention effectiveness drops sharply after the customer stops responding to renewal outreach. Acting on Month 1–3 signals is 3x more effective than acting on Month 11 signals. If a customer reaches renewal with no response to 90-day prep outreach, executive escalation is the only remaining lever."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you predict SaaS churn?","acceptedAnswer":{"@type":"Answer","text":"Predict SaaS churn by tracking 8 signals across the customer lifecycle: onboarding completion at day 30, days since last client action, first value milestone timing, champion stability, product usage trend, support ticket volume, NPS trajectory, and renewal engagement. Build a weighted scoring model — accounts above 40 points get immediate CSM review, above 60 get CS manager escalation."}},{"@type":"Question","name":"What is the earliest churn signal in SaaS?","acceptedAnswer":{"@type":"Answer","text":"The earliest and strongest churn signal is onboarding completion below 60% at the 30-day mark. This appears in Month 1 and predicts churn at renewal 11 months later with high accuracy. The second earliest is days since last client action exceeding 14 days — which can appear at any point and indicates disengagement before it becomes a decision."}},{"@type":"Question","name":"When is it too late to prevent SaaS churn?","acceptedAnswer":{"@type":"Answer","text":"It is almost never fully 'too late' until the customer has explicitly cancelled, but intervention effectiveness drops sharply after the customer stops responding to renewal outreach. Acting on Month 1–3 signals gives you far more room to recover the account than acting on Month 11 signals. If a customer reaches renewal with no response to 90-day prep outreach, executive escalation is the only remaining lever."}}]}</script>
 <style>
 :root{--ink:#0A0F1E;--blue:#2451FF;--blue-dim:#1A3FD4;--blue-pale:#EEF2FF;--blue-mid:#C7D2FE;--mid:#4B5563;--muted:#9CA3AF;--border:#E5E7EB;--bg:#F9FAFB;--white:#FFFFFF;--green:#059669;--green-bg:#ECFDF5;--red:#DC2626;--amber:#D97706;--amber-bg:#FFFBEB;--purple:#7C3AED;--purple-bg:#F5F3FF;--teal:#0F6E56;--teal-bg:#ECFDF5;--r:14px;--r-lg:20px;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -125,6 +143,11 @@ footer{background:#0A0F1E;padding:40px 28px;}
 <meta name="twitter:image" content="https://lyniro.com/og-image.png">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9VJDRG2"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <nav>
   <div class="nav-inner">
     <a href="/" class="nav-logo">
@@ -138,7 +161,7 @@ footer{background:#0A0F1E;padding:40px 28px;}
       <a href="/help/">Help</a>
       <a href="/vs/dock/">vs Dock</a>
     </div>
-    <a href="/#waitlist" class="btn-blue">Get Early Access &rarr;</a>
+    <a href="/#early-access" class="btn-blue">Get early access &rarr;</a>
   </div>
 </nav>
 <div class="post-hero">
@@ -166,7 +189,7 @@ footer{background:#0A0F1E;padding:40px 28px;}
   <p>Churn prediction is the practice of identifying accounts likely to cancel before they actually do — giving CS teams enough time to intervene. Most companies attempt churn prediction too late (30 days before renewal), using too little data (just product usage), and without a structured response protocol (just "reach out more"). This guide covers the signals that actually predict churn, when to track them, and what to do when they fire.</p>
 
   <h2 id="when-churn-starts">When Churn Actually Starts</h2>
-  <p>Churn is almost never a sudden decision. <a href="https://www.paddle.com/resources/saas-churn" target="_blank" rel="noopener" class="ext-link">Paddle's SaaS metrics research</a> shows that product usage declines an average of 41% in the quarter before cancellation — meaning the signal appears 90+ days before the customer tells you they are leaving. By the time they say it, the decision is already made.</p>
+  <p>Churn is almost never a sudden decision. <a href="https://focus-digital.co/average-churn-rate-by-industry-saas/" target="_blank" rel="noopener" class="ext-link">Focus Digital's SaaS churn research</a> shows that product usage declines an average of 41% in the quarter before cancellation — meaning the signal appears 90+ days before the customer tells you they are leaving. By the time they say it, the decision is already made.</p>
   <p>This means churn prediction is not about catching people who are about to cancel. It is about catching the accounts that are quietly disengaging — before the disengagement becomes a decision.</p>
 
   <div class="stat-row">
@@ -250,7 +273,7 @@ footer{background:#0A0F1E;padding:40px 28px;}
 
   <div class="callout callout-blue">
     <div class="callout-icon">&#128202;</div>
-    <div class="callout-text"><strong>The 3x rule</strong>CS teams that act on churn signals within 30 days of them firing save accounts at 3x the rate of teams that respond at 90+ days. The model is only as valuable as the speed of the response protocol attached to it.</div>
+    <div class="callout-text"><strong>Speed matters</strong>Acting on churn signals within 30 days of them firing gives you far more options than responding at 90+ days. The model is only as valuable as the speed of the response protocol attached to it.</div>
   </div>
 
   
@@ -265,12 +288,12 @@ footer{background:#0A0F1E;padding:40px 28px;}
     <h2>Frequently Asked Questions</h2>
     <div class="geo-faq-item"><div class="geo-faq-q">How do you predict SaaS churn?</div><div class="geo-faq-a">Predict SaaS churn by tracking 8 signals across the customer lifecycle: onboarding completion at day 30, days since last client action, first value milestone timing, champion stability, product usage trend, support ticket volume, NPS trajectory, and renewal engagement. Build a weighted scoring model — accounts above 40 points get immediate CSM review, above 60 get CS manager escalation.</div></div>
 <div class="geo-faq-item"><div class="geo-faq-q">What is the earliest churn signal in SaaS?</div><div class="geo-faq-a">The earliest and strongest churn signal is onboarding completion below 60% at the 30-day mark. This appears in Month 1 and predicts churn at renewal 11 months later with high accuracy. The second earliest is days since last client action exceeding 14 days — which can appear at any point and indicates disengagement before it becomes a decision.</div></div>
-<div class="geo-faq-item"><div class="geo-faq-q">When is it too late to prevent SaaS churn?</div><div class="geo-faq-a">It is almost never fully 'too late' until the customer has explicitly cancelled, but intervention effectiveness drops sharply after the customer stops responding to renewal outreach. Acting on Month 1–3 signals is 3x more effective than acting on Month 11 signals. If a customer reaches renewal with no response to 90-day prep outreach, executive escalation is the only remaining lever.</div></div>
+<div class="geo-faq-item"><div class="geo-faq-q">When is it too late to prevent SaaS churn?</div><div class="geo-faq-a">It is almost never fully 'too late' until the customer has explicitly cancelled, but intervention effectiveness drops sharply after the customer stops responding to renewal outreach. Acting on Month 1–3 signals gives you far more room to recover the account than acting on Month 11 signals. If a customer reaches renewal with no response to 90-day prep outreach, executive escalation is the only remaining lever.</div></div>
   </div>
   <div class="post-cta">
-    <h3>Stop flying blind on your accounts.</h3>
-    <p>Lyniro gives CS leaders real-time visibility into every account — with completion verified by the client, not your team.</p>
-    <a href="/#waitlist" class="btn-white">Get Early Access &mdash; Free for First 50 Teams</a>
+    <h3>Get new customers live without chasing them.</h3>
+    <p>Lyniro is an AI onboarding manager for small B2B SaaS teams. It follows up with every new customer, reads their replies and escalates blockers, alongside the CRM you already use. In development, with early access planned for 2027.</p>
+    <a href="/#early-access" class="btn-white">Get early access</a>
   </div>
 </div>
 <div class="related">
