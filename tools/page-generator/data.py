@@ -1,12 +1,12 @@
 # Competitor profiles for lyniro.com comparison pages.
-# Facts come from each vendor's own site or listing. Dock, Rocketlane, GUIDEcx, Arrows and OnRamp re-checked 17 Dec 2026; the rest checked 16 Dec 2026.
+# Facts come from each vendor's own site or listing. Dock, Rocketlane, GUIDEcx, Arrows and OnRamp re-checked 18 Dec 2026; the rest checked 16 Dec 2026.
 # Keep claims neutral; prices only where the vendor (or its G2 listing) publishes them.
 
 CHECKED = "December 2026"
 
 LYNIRO = dict(
     name="Lyniro", slug=None, cat="AI onboarding specialist (in development)",
-    what="Lyniro is an AI onboarding specialist for small B2B SaaS teams. It builds each customer's onboarding plan, sends follow-ups that fit where they are, reads replies, detects blockers and hands anything that needs a person to your team, alongside the CRM you already use.",
+    what="Lyniro is an AI onboarding specialist for small B2B SaaS teams, in development. It is being built to hold onboarding conversations with each customer by email and portal chat, guide them through setup from your own documentation, follow up on open tasks and hand anything that needs a person to your team, alongside the CRM you already use. AI onboarding calls are in development.",
     best="Teams of one to ten people onboarding more customers each month than they can personally chase, who want something self-serve and low-cost rather than another platform to run.",
     price="Planned: Level 2, AI Onboarding Specialist, from $299/month with an included voice allowance, and Level 1, AI Onboarding Coordinator, $49/month, each with a 14-day free trial. Level 3, AI Implementation Engineer, from $799/month, is a future idea. Early access planned for 2027.",
     url="/",
@@ -23,15 +23,15 @@ P = {
    best="Implementation and professional services teams running structured, multi-week customer projects.",
    price="Standard $49 and Premium $69 per team member per month, billed annually, with a five-person minimum. Enterprise is custom, and AI Fills is a $29 per user per month add-on.",
    ai="AI workflows for handoff briefs, draft plans, call follow-ups and overdue task nudges."),
- "guidecx": dict(sources=["https://www.guidecx.com/?p=35797", "https://www.guidecx.com/products/features/ai-customer-onboarding/"], name="GUIDEcx", cat="Customer onboarding platform", vendor="https://www.guidecx.com/",
+ "guidecx": dict(sources=["https://www.guidecx.com/products/pricing/", "https://www.guidecx.com/products/features/ai-customer-onboarding/"], name="GUIDEcx", cat="Customer onboarding platform", vendor="https://www.guidecx.com/",
    what="GUIDEcx is a customer onboarding and implementation platform with a customer portal that opens from a secure link, task and email automation, end-date forecasting and several project views. Higher packages add AI risk guidance, integrations and resource management.",
    best="Onboarding and implementation teams that want project-style structure and a consistent process across many customers.",
-   price="Starter, Premium and Advanced packages, each with unlimited projects and customers. Prices are through sales.",
+   price="Starter, Premium and Advanced packages, each with unlimited projects and customers. Prices are through sales, and there is no free trial.",
    ai="AI forecasting, project warnings and risk guidance; some features need the Premium or Advanced package."),
- "arrows": dict(sources=["https://arrows.to/", "https://ecosystem.hubspot.com/marketplace/apps/digital-sales-rooms-by-arrows"], name="Arrows", cat="Sales execution and HubSpot onboarding plans", vendor="https://arrows.to/",
-   what="Arrows now leads with AI that builds a gameplan for every sales deal and works on top of your CRM. Its HubSpot marketplace app still offers onboarding plans, with customer forms and files syncing to HubSpot deals, tickets and custom objects.",
+ "arrows": dict(sources=["https://arrows.to/resources/meet-the-new-arrows/", "https://arrows.to/pricing", "https://ecosystem.hubspot.com/marketplace/apps/digital-sales-rooms-by-arrows"], name="Arrows", cat="Sales execution and HubSpot onboarding plans", vendor="https://arrows.to/",
+   what="Arrows relaunched in August 2026 as an agent-native platform for sales teams that builds a gameplan for every deal on top of your CRM. Its earlier onboarding plans, which sync with HubSpot, are still supported for existing customers, but Arrows says new feature work goes into the new product.",
    best="Teams that run sales and onboarding in HubSpot and want both connected to their CRM records.",
-   price="The HubSpot marketplace lists the Onboarding Plans Growth tier at $500 per month, with up to 100 new plans a month. Other tiers are listed without a price. The listing says prices are for display only; confirm with Arrows.",
+   price="Arrows says its pricing is not public and is scoped with each buyer. Its HubSpot marketplace listing has shown an Onboarding Plans Growth tier at $500 per month, for display only, so confirm with Arrows.",
    ai="AI that reads CRM activity, suggests content and drafts follow-up emails for review."),
  "onramp": dict(sources=["https://onramp.ai/pricing", "https://onramp.ai/product/customer-portal"], name="OnRamp", cat="Customer onboarding platform", vendor="https://onramp.ai/",
    what="OnRamp is a customer onboarding platform with a branded customer portal opened by magic link, playbooks, automated reminders, and Salesforce and HubSpot integrations. Its Aero AI layer generates playbooks from plain-language input, detects stalled onboardings and re-engages customers.",

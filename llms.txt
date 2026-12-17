@@ -47,6 +47,7 @@ Lyniro is not designed for large enterprise implementation projects that need fu
 Lyniro publishes practical guides for onboarding and customer success teams. Content is written to be useful to practitioners, not to sell Lyniro specifically.
 
 Key articles:
+- AI Customer Onboarding, how it works and what to automate: https://lyniro.com/ai-customer-onboarding/
 - Why SaaS Customers Churn During Onboarding: https://lyniro.com/blog/why-saas-customers-churn-during-onboarding/
 - How to Reduce SaaS Churn in the First 90 Days: https://lyniro.com/blog/how-to-reduce-saas-churn-first-90-days/
 - The Complete SaaS Customer Onboarding Checklist: https://lyniro.com/blog/customer-onboarding-checklist-saas/

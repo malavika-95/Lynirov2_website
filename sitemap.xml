@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <url><loc>https://lyniro.com/</loc><lastmod>2026-05-14</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://lyniro.com/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 
   <!-- Pillar pages -->
-  <url><loc>https://lyniro.com/customer-onboarding-software/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://lyniro.com/saas-onboarding-software/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://lyniro.com/customer-success-software/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/client-onboarding-software/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://lyniro.com/ai-customer-onboarding/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://lyniro.com/customer-onboarding-software/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://lyniro.com/saas-onboarding-software/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://lyniro.com/customer-success-software/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/client-onboarding-software/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
 
   <!-- Comparison pages -->
-  <url><loc>https://lyniro.com/vs/dock/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://lyniro.com/vs/rocketlane/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://lyniro.com/vs/guidecx/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/vs/arrows/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/vs/gainsight/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/vs/churnzero/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/vs/vitally/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
-  <url><loc>https://lyniro.com/vs/planhat/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://lyniro.com/vs/dock/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
+  <url><loc>https://lyniro.com/vs/rocketlane/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
+  <url><loc>https://lyniro.com/vs/guidecx/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/vs/arrows/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/vs/gainsight/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/vs/churnzero/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/vs/vitally/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://lyniro.com/vs/planhat/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
 
   <!-- Alternatives pages (high switch intent) -->
-  <url><loc>https://lyniro.com/alternatives/rocketlane/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://lyniro.com/alternatives/guidecx/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/alternatives/gainsight/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://lyniro.com/alternatives/churnzero/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/alternatives/vitally/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://lyniro.com/alternatives/rocketlane/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
+  <url><loc>https://lyniro.com/alternatives/guidecx/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/alternatives/gainsight/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
+  <url><loc>https://lyniro.com/alternatives/churnzero/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/alternatives/vitally/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
 
   <!-- Blog index -->
   <url><loc>https://lyniro.com/blog/</loc><lastmod>2026-05-14</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -67,9 +68,9 @@
   <url><loc>https://lyniro.com/blog/onboarding-project-plan-template/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.78</priority></url>
 
   
-  <url><loc>https://lyniro.com/alternatives/dock/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://lyniro.com/alternatives/arrows/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://lyniro.com/alternatives/planhat/</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
+  <url><loc>https://lyniro.com/alternatives/dock/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
+  <url><loc>https://lyniro.com/alternatives/arrows/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://lyniro.com/alternatives/planhat/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.82</priority></url>
 
   <url><loc>https://lyniro.com/llms.txt</loc><lastmod>2026-05-14</lastmod><changefreq>monthly</changefreq><priority>0.40</priority></url>
 

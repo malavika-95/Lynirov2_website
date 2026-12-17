@@ -5,7 +5,7 @@ import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import P, LYNIRO, ALTS, ONBOARDING_TOOLS, BLOG_ALT, CHECKED
 
-TODAY = "2026-12-17"
+TODAY = "2026-12-18"
 E = html.escape
 
 def read(p): return open(p, encoding="utf-8").read()
@@ -85,6 +85,7 @@ FOOTER = """<footer>
     <div class="footer-links">
       <a href="/">Home</a>
       <a href="/#pricing">Pricing</a>
+      <a href="/ai-customer-onboarding/">AI Customer Onboarding</a>
       <a href="/customer-onboarding-software/">Customer Onboarding Software</a>
       <a href="/client-onboarding-software/">Client Onboarding Software</a>
       <a href="/saas-onboarding-software/">SaaS Onboarding Software</a>
@@ -139,13 +140,13 @@ def cta(h, p):
 </div></div></section>
 """
 
-def schema(path, headline, desc, faqs, crumbs):
+def schema(path, headline, desc, faqs, crumbs, published="2026-05-14"):
     url = f"https://lyniro.com/{path}/"
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": headline, "description": desc, "url": url,
          "author": {"@type": "Organization", "name": "Lyniro", "url": "https://lyniro.com"},
          "publisher": {"@type": "Organization", "name": "Lyniro", "logo": {"@type": "ImageObject", "url": "https://lyniro.com/favicon.svg"}},
-         "datePublished": "2026-05-14", "dateModified": TODAY},
+         "datePublished": published, "dateModified": TODAY},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
     ]}
@@ -167,19 +168,19 @@ def vs_page(slug):
     if slug == "dock":
         sub = "Dock now positions itself as an AI revenue enablement platform for sales teams. Lyniro is an AI onboarding specialist for the work after the deal closes. They solve different problems, and most teams comparing them want to know which one handles customer onboarding."
     elif onboard:
-        sub = f"{n} is a {c['cat'].lower()} built around structured onboarding projects. Lyniro is an AI onboarding specialist for small teams: it does the follow-up work alongside your existing CRM, rather than becoming another platform to run."
+        sub = f"{n} is a {c['cat'].lower()} built around structured onboarding projects. Lyniro is an AI onboarding specialist for small teams: it is being built to talk customers through setup and do the follow-up alongside your existing CRM, rather than becoming another platform to run."
     else:
-        sub = f"{n} is a {c['cat'].lower()} for managing the whole customer lifecycle. Lyniro does one narrower job: it gets new customers from signed to live by doing the onboarding follow-up work for small teams."
+        sub = f"{n} is a {c['cat'].lower()} for managing the whole customer lifecycle. Lyniro is being built for one narrower job: getting a small team's new customers from signed to live, by guiding them through setup and doing the follow-up."
     choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], f"You need {('a full customer portal and project plans' if onboard else 'health scoring, renewals and lifecycle management')} today, not in 2027.", "You're ready to adopt and set up a full platform."]
     if slug == "arrows":
-        sub = "Arrows now leads with AI for running sales deals, and its HubSpot marketplace app still offers customer onboarding plans. Lyniro is an AI onboarding specialist for small teams: it does the follow-up work after the deal closes, alongside your existing CRM."
+        sub = "Arrows relaunched in August 2026 as an AI platform for sales deals. Its earlier onboarding plans are still supported, but new feature work goes into the sales product. Lyniro is an AI onboarding specialist for small teams: it is being built to talk customers through setup and follow up after the deal closes, alongside your existing CRM."
         choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], "HubSpot is your CRM and you want plans visible on its records.", "You need a product that's available today."]
     if slug == "dock": choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], "You want enablement and buyer collaboration more than post-sale onboarding.", "You need a product that's available today."]
     choose_us = ["Your team is small and onboarding more customers than it can personally chase.", "You want to keep your CRM and add an AI that does the follow-up, not adopt a new platform.", "You want to buy self-serve, start with a free trial and pay monthly from a planned $49."]
     rows = [
         ("What it is", LYNIRO["cat"], c["cat"]),
-        ("Main job", "Following up with new customers until they're live", "Revenue enablement for sales teams" if slug == "dock" else "Running sales deals, plus onboarding plans for HubSpot" if slug == "arrows" else ("Running structured onboarding projects" if onboard else "Managing customer health, renewals and growth")),
-        ("AI", "Plans, follow-ups, reply understanding, escalation (planned)", c["ai"]),
+        ("Main job", "Onboarding each new customer: conversations, setup guidance and follow-up until they're live", "Revenue enablement for sales teams" if slug == "dock" else "Running sales deals, plus onboarding plans for HubSpot" if slug == "arrows" else ("Running structured onboarding projects" if onboard else "Managing customer health, renewals and growth")),
+        ("AI", "Onboarding conversations, guided setup, follow-ups and human handoffs (planned); onboarding calls in development", c["ai"]),
         ("Your CRM", "Works alongside it (CSV import first, sync planned)", "Works on top of it; onboarding plans need HubSpot" if slug == "arrows" else "Integrates with it (check the vendor for your CRM)"),
         ("Buying", "Self-serve, monthly", "See vendor"),
         ("Pricing", "Planned: Level 1 at $49/month, Level 2 from $299/month", c["price"]),
@@ -188,8 +189,8 @@ def vs_page(slug):
     trs = "".join(f'<tr><td>{E(a)}</td><td class="lyn">{E(b)}</td><td>{E(d)}</td></tr>' for a, b, d in rows)
     faqs = [
         (f"What is {n}?", c["what"]),
-        (f"How is Lyniro different from {n}?", "Lyniro is narrower and built for small teams. Instead of a platform your team configures and runs, it's an AI onboarding specialist that builds plans, follows up with customers, reads their replies and escalates blockers, alongside the CRM you already use. It is in development, with early access planned for 2027." if onboard or slug == "dock" else f"{n} covers the whole customer lifecycle. Lyniro focuses only on onboarding, where many problems start, and does the follow-up work itself. Teams that need full health scoring and renewal management will want a customer success platform; teams whose gap is getting new customers live may only need Lyniro."),
-        (f"Should I choose {n} or Lyniro?", f"{n} is the better fit for {c['best'][0].lower() + c['best'][1:]} Lyniro is the better fit if you're a small team that wants an AI to handle onboarding follow-up, bought self-serve at a low monthly price."),
+        (f"How is Lyniro different from {n}?", "Lyniro is narrower and built for small teams. Instead of a platform your team configures and runs, it's an AI onboarding specialist being built to talk customers through onboarding, guide their setup from your documentation, follow up and hand blockers to your team, alongside the CRM you already use. Onboarding calls are in development. The whole product is in development, with early access planned for 2027." if onboard or slug == "dock" else f"{n} covers the whole customer lifecycle. Lyniro focuses only on onboarding, where many problems start, and is being built to do the work with customers itself: conversations, setup guidance and follow-up. Teams that need full health scoring and renewal management will want a customer success platform; teams whose gap is getting new customers live may only need Lyniro."),
+        (f"Should I choose {n} or Lyniro?", f"{n} is the better fit for {c['best'][0].lower() + c['best'][1:]} Lyniro is the better fit if you're a small team that wants an AI to handle onboarding conversations and follow-up, bought self-serve at a low monthly price."),
     ]
     desc = f"Lyniro vs {n}, compared honestly: what each is built for, how they use AI, pricing and which suits small B2B SaaS onboarding teams. Checked {CHECKED}."
     crumbs = [("Lyniro", "https://lyniro.com/"), (f"Lyniro vs {n}", f"https://lyniro.com/{path}/")]
@@ -198,7 +199,7 @@ def vs_page(slug):
     rel += [("Template", "SaaS customer onboarding checklist", "/blog/customer-onboarding-checklist-saas/"),
             ("Process", "Post-sales handoff process", "/blog/post-sales-handoff-process/"),
             ("Churn", "Why customers churn during onboarding", "/blog/why-saas-customers-churn-during-onboarding/"),
-            ("Product", "Customer onboarding software overview", "/customer-onboarding-software/")]
+            ("Product", "AI customer onboarding explained", "/ai-customer-onboarding/")]
     body = hero(f"Lyniro vs {n}", "For small B2B SaaS onboarding teams", f"Lyniro vs {n}", sub,
                 f"We make Lyniro. {n} details come from public sources, checked {CHECKED}. Lyniro is in development; planned features shown.")
     body += f"""<section><div class="sec-inner">
@@ -246,12 +247,12 @@ def alt_page(slug):
         sub = f"{n} is a full {c['cat'].lower()}. If your real gap is getting new customers live, or you need something lighter and cheaper, these are the alternatives worth considering."
         why = ["You need onboarding help more than a full lifecycle platform.", "Price and implementation effort for a small team.", "You want to keep working in your existing CRM."]
     alts = ALTS[slug]
-    cards = card(LYNIRO, ours=True, rank="Lyniro &mdash; onboarding follow-up done by AI")
+    cards = card(LYNIRO, ours=True, rank="Lyniro &mdash; an AI that onboards customers with you")
     for s in alts:
         cards += card(P[s], rank="Alternative", vs_slug=s if s != "crm" else None)
     faqs = [
         (f"Why do teams look for {n} alternatives?", " ".join(why)),
-        (f"What is a good {n} alternative for a small team?", "For a small B2B SaaS team, the cheapest option is your CRM plus a shared checklist, at the cost of doing the follow-up yourself. Lyniro is being built for exactly this case: a self-serve AI onboarding specialist from a planned $49 a month that does the follow-up alongside your CRM."),
+        (f"What is a good {n} alternative for a small team?", "For a small B2B SaaS team, the cheapest option is your CRM plus a shared checklist, at the cost of doing the follow-up yourself. Lyniro is being built for exactly this case: a self-serve AI onboarding specialist from a planned $49 a month that does the follow-up alongside your CRM, with onboarding conversations and guided setup from a planned $299 a month."),
         ("Is Lyniro available yet?", "Not yet. Lyniro is in development, with early access planned for 2027. You can join the early access list on lyniro.com; there's no sales call."),
     ]
     desc = f"{n} alternatives for B2B SaaS teams: {', '.join(P[s]['name'] for s in alts if s != 'crm')} and Lyniro, compared on what they do, who they suit and pricing. Checked {CHECKED}."
@@ -261,7 +262,7 @@ def alt_page(slug):
     rel += [("Comparison", "Client collaboration tools compared", "/blog/client-collaboration-tools-comparison/"),
             ("Template", "SaaS customer onboarding checklist", "/blog/customer-onboarding-checklist-saas/"),
             ("Benchmarks", "CSM to customer ratio", "/blog/csm-to-customer-ratio/"),
-            ("Product", "Customer onboarding software overview", "/customer-onboarding-software/")]
+            ("Product", "AI customer onboarding explained", "/ai-customer-onboarding/")]
     note_html = ""
     if slug == "dock":
         note_html = '<div class="note-box" style="margin-bottom:28px;">&#9432;&#65039; <strong>Dock has repositioned.</strong> Its website now describes an AI revenue enablement platform for sales teams. Earlier comparisons of Dock as a client onboarding workspace may be out of date.</div>'
@@ -319,10 +320,10 @@ def product_page(slug):
            ("Process", "Post-sales handoff process", "/blog/post-sales-handoff-process/"),
            ("Churn", "Why customers churn during onboarding", "/blog/why-saas-customers-churn-during-onboarding/"),
            ("Comparison", "OnRamp alternatives", "/blog/onramp-alternatives/"),
-           ("Comparison", "Rocketlane alternatives", "/alternatives/rocketlane/")]
+           ("Guide", "AI customer onboarding explained", "/ai-customer-onboarding/")]
     if slug == "customer-success-software":
         rel[4] = ("Comparison", "Gainsight alternatives", "/alternatives/gainsight/")
-        rel[5] = ("Comparison", "ChurnZero alternatives", "/alternatives/churnzero/")
+        rel.append(("Comparison", "ChurnZero alternatives", "/alternatives/churnzero/"))
     trs = "".join(f'<tr><td>{E(a)}</td><td class="lyn">{E(b)}</td></tr>' for a, b, _ in FIT_TABLE_ROWS)
     body = hero(d["crumb"], "For small B2B SaaS onboarding teams", d["h1"], d["sub"],
                 "In development &middot; early access planned for 2027 &middot; planned from $49/month with a 14-day free trial")
@@ -346,11 +347,84 @@ def product_page(slug):
     body += faq(faqs) + links(rel) + cta("Get early access to Lyniro", "Join the list and we'll email you when early access opens, with a recorded walkthrough you can watch in your own time. No sales call.")
     return path, head(path, title_of(path), desc, schema(path, d["h1"], desc, faqs, crumbs)) + NAV + body + FOOTER
 
+# ---------------------------------------------------------------- /ai-customer-onboarding/
+def ai_onboarding_page():
+    path = "ai-customer-onboarding"
+    title = "AI Customer Onboarding: How It Works and What to Automate"
+    h1 = "AI customer onboarding: what it can do, and what still needs a person"
+    desc = "What AI customer onboarding means for B2B SaaS teams: what to hand to AI, what to keep with a person, how to prepare, and how Lyniro is being built to do it."
+    sub = "After a deal closes, someone has to get the customer live. AI can take on a lot of that work, but not all of it. Here's where the line sits, how to prepare, and what we're building."
+    ai = ["Drafting an onboarding plan from your template and the sales handoff notes", "Asking for missing information, and checking it's complete", "Answering setup questions from documentation you have approved", "Following up on open tasks, and pausing when a customer asks", "Reading replies and spotting a blocker early", "Writing up what happened and what's next"]
+    person = ["Pricing, discounts, refunds and contract terms", "Complaints, and any customer who is upset", "Decisions that change the scope or the go-live date of a large project", "Security reviews and legal questions", "Anything the documentation doesn't cover", "Any conversation where the customer asks for a person"]
+    steps = [("1", "Start with your template", "You set up your usual onboarding steps once. Lyniro drafts a plan for each new customer from that template and your handoff notes, and you review it."),
+             ("2", "It talks with the customer", "By email and portal chat, it explains the next step, collects what's missing and checks it. AI onboarding calls are in development, and each one will open with an AI and recording notice."),
+             ("3", "It guides setup from your docs", "It answers from sources you have approved. If the answer isn't there, it says it doesn't know and passes the question to your team."),
+             ("4", "It follows up sensibly", "Routine reminders go out automatically. Personalised or sensitive messages wait for your approval. If a customer asks for more time, reminders pause."),
+             ("5", "It hands over with context", "When a person is needed, the right teammate gets the conversation, what was tried and what the customer is waiting for."),
+             ("6", "It keeps the record", "Each conversation gets a summary, the plan is updated, and every AI action is logged. Automatic CRM updates are planned, HubSpot first.")]
+    sg = "".join(f'<div class="feat-card"><div class="feat-icon" style="font-size:20px;font-weight:800;color:var(--blue);">{n}</div><h3>{t}</h3><p>{p}</p></div>' for n, t, p in steps)
+    prep = [("Write down your steps.", 'If two people on your team would onboard the same customer differently, agree on one version first. Our <a href="/blog/customer-onboarding-checklist-saas/" style="color:var(--blue);font-weight:600;">SaaS onboarding checklist</a> is a starting point.'),
+            ("Fix the handoff.", 'AI can only use what sales wrote down. Agree what must be in the notes: goals, promises, contacts and dates. See our <a href="/blog/post-sales-handoff-process/" style="color:var(--blue);font-weight:600;">post-sales handoff process</a>.'),
+            ("Clean up your setup docs.", "An AI that answers from outdated articles gives outdated answers. Start with the ten questions new customers ask most."),
+            ("Decide what always goes to a person.", "Write the list before you switch anything on, and name who receives each type of question."),
+            ("Choose one measure.", 'Days from signature to go-live is a good first one. Our guide to <a href="/blog/customer-onboarding-kpis/" style="color:var(--blue);font-weight:600;">onboarding KPIs</a> covers others.')]
+    pl = "".join(f'<li style="margin-bottom:14px;"><strong style="color:var(--ink);">{a}</strong> {b}</li>' for a, b in prep)
+    rows = [("Approach", "Who does the work", "Suits"),
+            ("Checklist and calendar", "Your team does all of it", "A handful of new customers a month"),
+            ("Rule-based automation", "Software sends set messages at set times; your team handles the replies", "Simple, near-identical onboardings"),
+            ("Onboarding platform", "Your team, with a portal, plans and reports; some vendors now add AI agents", "Teams running many structured projects"),
+            ("AI onboarding specialist", "AI handles the routine conversations and follow-up; your team handles exceptions", "Small teams with more customers than time")]
+    trs = "".join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in rows[1:])
+    faqs = [("What is AI customer onboarding?", "AI customer onboarding means using AI to do part of the work of getting a new customer from signed contract to live use: planning the steps, asking for information, answering setup questions, following up and flagging blockers. People stay responsible for decisions, relationships and anything sensitive."),
+            ("Will AI replace our onboarding team?", "That isn't the goal. AI is suited to routine, repeatable work. Your team keeps the kickoff relationship, judgement calls, commercial conversations and problems the documentation doesn't cover."),
+            ("How is this different from automated onboarding emails?", "An automated sequence sends the next message on a schedule, whatever the customer says. AI onboarding can read the reply and respond to it: answer the question, move the date, pause reminders or bring in a person."),
+            ("Can Lyniro make onboarding calls today?", "No. AI onboarding calls are in development and not available. Lyniro as a whole is in development, with early access planned for 2027."),
+            ("What will Lyniro cost?", "Planned pricing is $49 a month for Level 1, AI Onboarding Coordinator, and from $299 a month for Level 2, AI Onboarding Specialist, which adds onboarding conversations and guided setup. Both have a planned 14-day free trial. Prices may change before launch."),
+            ("Do I need to change my CRM?", "No. Lyniro is designed to work alongside the CRM you already use. You'll start by importing customers from a CSV export; direct CRM sync is planned, HubSpot first.")]
+    crumbs = [("Lyniro", "https://lyniro.com/"), ("AI Customer Onboarding", f"https://lyniro.com/{path}/")]
+    rel = [("Template", "SaaS customer onboarding checklist", "/blog/customer-onboarding-checklist-saas/"),
+           ("Template", "Onboarding kickoff agenda", "/blog/onboarding-kickoff-agenda/"),
+           ("Process", "Handling blocked onboarding tasks", "/blog/how-to-handle-blocked-customer-onboarding/"),
+           ("Product", "Customer onboarding software", "/customer-onboarding-software/"),
+           ("Comparison", "OnRamp alternatives", "/blog/onramp-alternatives/"),
+           ("Comparison", "Rocketlane alternatives", "/blog/rocketlane-alternatives/")]
+    body = hero("AI Customer Onboarding", "For B2B SaaS onboarding teams", h1, sub,
+                "Lyniro is in development &middot; early access planned for 2027 &middot; no sales call")
+    body += f"""<section><div class="sec-inner" style="max-width:820px;">
+  <h2 class="sec-title">What is AI customer onboarding?</h2>
+  <p style="font-size:17px;color:var(--mid);line-height:1.8;margin-top:16px;">{E(faqs[0][1])}</p>
+  <p style="font-size:17px;color:var(--mid);line-height:1.8;margin-top:16px;">It's about the work after a B2B sale: getting a customer's team set up, their data in and the product in use. It isn't the same as in-app product tours, which teach individual users where to click.</p>
+</div></section>
+<section class="sec-bg"><div class="sec-inner">
+  <div class="sec-hdr ctr"><h2 class="sec-title">What to hand to AI, and what to keep</h2><p class="sec-sub">A useful test: if a new team member could do it from your documentation, AI may be able to. If they'd have to ask you first, keep it with a person.</p></div>
+  <div class="fit">
+    <div class="fit-box yes"><h3 style="color:var(--blue);">Good work for AI</h3><ul>{''.join(f'<li>{E(x)}</li>' for x in ai)}</ul></div>
+    <div class="fit-box"><h3 style="color:var(--mid);">Keep with a person</h3><ul>{''.join(f'<li>{E(x)}</li>' for x in person)}</ul></div>
+  </div>
+</div></section>
+<section><div class="sec-inner">
+  <div class="sec-hdr"><h2 class="sec-title">How Lyniro is being built to do it</h2><p class="sec-sub">Lyniro is our product. Everything below is planned or in development; none of it is available yet.</p></div>
+  <div class="feat-grid">{sg}</div>
+</div></section>
+<section class="sec-bg"><div class="sec-inner">
+  <div class="sec-hdr ctr"><h2 class="sec-title">Four ways to run onboarding</h2></div>
+  <div style="overflow-x:auto;"><table class="comp-table" style="min-width:560px;"><thead><tr><th>Approach</th><th>Who does the work</th><th>Suits</th></tr></thead><tbody>{trs}</tbody></table></div>
+</div></section>
+<section><div class="sec-inner" style="max-width:820px;">
+  <h2 class="sec-title">How to prepare, whichever tool you choose</h2>
+  <ol style="font-size:16px;color:var(--mid);line-height:1.75;margin:22px 0 0 22px;">{pl}</ol>
+</div></section>
+"""
+    body += faq(faqs) + links(rel) + cta("Get early access to Lyniro", "Join the list and we'll email you when early access opens, with a recorded walkthrough you can watch in your own time. No sales call.")
+    os.makedirs(path, exist_ok=True)
+    return path, head(path, title, desc, schema(path, h1, desc, faqs, crumbs, published="2026-12-18")) + NAV + body + FOOTER
+
 if __name__ == "__main__":
     out = []
     for s in ["arrows", "churnzero", "dock", "gainsight", "guidecx", "planhat", "rocketlane", "vitally"]:
         out.append(vs_page(s)); out.append(alt_page(s))
     for s in PRODUCT: out.append(product_page(s))
+    out.append(ai_onboarding_page())
     for path, page in out:
         open(f"{path}/index.html", "w", encoding="utf-8").write(page)
     print(len(out), "pages written")
