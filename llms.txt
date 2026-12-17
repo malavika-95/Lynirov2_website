@@ -1,6 +1,6 @@
 # Lyniro
 
-> Lyniro is an AI onboarding manager for B2B SaaS teams. It works alongside the CRM a team already uses: it builds each new customer's onboarding plan, sends follow-ups that fit where that customer is, understands their replies, detects blockers and escalates anything that needs a person to the team. Lyniro is in development, with early access planned for 2027.
+> Lyniro is an AI customer onboarding specialist for B2B SaaS teams. It works alongside the CRM a team already uses and is being built to run onboarding with each new customer: hold onboarding conversations, guide them through setup, answer from the team's knowledge base, follow up on open tasks and bring the team in when a person is needed. Lyniro is in development, with early access planned for 2027.
 
 ## What Lyniro does
 
@@ -14,6 +14,8 @@ Planned capabilities:
 - Routine reminders sent automatically; personalised or sensitive messages need human approval before sending
 - A lightweight customer portal (Level 1) where customers see their tasks and progress and submit information
 - An activity log of every action the AI takes
+- Level 2: onboarding conversations, personalised implementation walkthroughs, knowledge-base answers, information collection and validation, conversation summaries, CRM updates and contextual human handoffs
+- Level 2, in development: inbound and outbound AI onboarding calls, with AI and recording disclosure at the start of every call
 
 ## Positioning
 
@@ -25,9 +27,9 @@ Lyniro is self-service: prospects can join the early access list now, and will b
 
 One product with cumulative levels. All features are planned; none is available yet.
 
-- Level 1, AI Coordinator: $49/month. Personalised onboarding plans, milestone and task tracking, contextual follow-ups, reply interpretation, blocker detection, human escalation, approval controls and progress reports. 14-day free trial planned.
-- Level 2, AI Specialist: $149/month. Everything in Level 1 plus a company knowledge base, customer-facing conversational AI, setup guidance, routine question handling, and information collection and validation. 14-day free trial planned.
-- Level 3, AI Implementation Engineer: from $299/month. Future, with no date set. Not being built yet.
+- Level 1, AI Onboarding Coordinator: $49/month. Personalised onboarding plans, milestone and task tracking, contextual follow-ups, reply interpretation, blocker detection, human escalation, approval controls and progress reports. 14-day free trial planned.
+- Level 2, AI Onboarding Specialist (flagship): from $299/month with an included monthly voice allowance and per-minute overage. Everything in Level 1 plus onboarding conversations, implementation walkthroughs, a company knowledge base, information collection and validation, conversation summaries, CRM updates and human handoffs; AI onboarding calls in development. 14-day free trial planned.
+- Level 3, AI Implementation Engineer: from $799/month. Future, with no date set. Not being built yet.
 
 There is no permanent free plan.
 

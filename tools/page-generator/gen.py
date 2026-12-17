@@ -157,7 +157,7 @@ FIT_TABLE_ROWS = [
     ("Keeps your existing CRM", "Yes, starts from a CSV export", None),
     ("Reads customer replies and acts on them", "Yes (planned)", None),
     ("Buying", "Self-serve, no sales call", None),
-    ("Planned price", "Level 1, AI Coordinator: $49/month. Level 2, AI Specialist: $149/month", None),
+    ("Planned price", "Level 1, AI Onboarding Coordinator: $49/month. Level 2, AI Onboarding Specialist: from $299/month", None),
 ]
 
 # ---------------------------------------------------------------- /vs/<slug>/
@@ -165,14 +165,14 @@ def vs_page(slug):
     c = P[slug]; n = c["name"]; path = f"vs/{slug}"
     onboard = slug in ONBOARDING_TOOLS
     if slug == "dock":
-        sub = "Dock now positions itself as an AI revenue enablement platform for sales teams. Lyniro is an AI onboarding manager for the work after the deal closes. They solve different problems, and most teams comparing them want to know which one handles customer onboarding."
+        sub = "Dock now positions itself as an AI revenue enablement platform for sales teams. Lyniro is an AI onboarding specialist for the work after the deal closes. They solve different problems, and most teams comparing them want to know which one handles customer onboarding."
     elif onboard:
-        sub = f"{n} is a {c['cat'].lower()} built around structured onboarding projects. Lyniro is an AI onboarding manager for small teams: it does the follow-up work alongside your existing CRM, rather than becoming another platform to run."
+        sub = f"{n} is a {c['cat'].lower()} built around structured onboarding projects. Lyniro is an AI onboarding specialist for small teams: it does the follow-up work alongside your existing CRM, rather than becoming another platform to run."
     else:
         sub = f"{n} is a {c['cat'].lower()} for managing the whole customer lifecycle. Lyniro does one narrower job: it gets new customers from signed to live by doing the onboarding follow-up work for small teams."
     choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], f"You need {('a full customer portal and project plans' if onboard else 'health scoring, renewals and lifecycle management')} today, not in 2027.", "You're ready to adopt and set up a full platform."]
     if slug == "arrows":
-        sub = "Arrows now leads with AI for running sales deals, and its HubSpot marketplace app still offers customer onboarding plans. Lyniro is an AI onboarding manager for small teams: it does the follow-up work after the deal closes, alongside your existing CRM."
+        sub = "Arrows now leads with AI for running sales deals, and its HubSpot marketplace app still offers customer onboarding plans. Lyniro is an AI onboarding specialist for small teams: it does the follow-up work after the deal closes, alongside your existing CRM."
         choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], "HubSpot is your CRM and you want plans visible on its records.", "You need a product that's available today."]
     if slug == "dock": choose_them = ["It suits " + c["best"][0].lower() + c["best"][1:], "You want enablement and buyer collaboration more than post-sale onboarding.", "You need a product that's available today."]
     choose_us = ["Your team is small and onboarding more customers than it can personally chase.", "You want to keep your CRM and add an AI that does the follow-up, not adopt a new platform.", "You want to buy self-serve, start with a free trial and pay monthly from a planned $49."]
@@ -182,13 +182,13 @@ def vs_page(slug):
         ("AI", "Plans, follow-ups, reply understanding, escalation (planned)", c["ai"]),
         ("Your CRM", "Works alongside it (CSV import first, sync planned)", "Works on top of it; onboarding plans need HubSpot" if slug == "arrows" else "Integrates with it (check the vendor for your CRM)"),
         ("Buying", "Self-serve, monthly", "See vendor"),
-        ("Pricing", "Planned: Level 1 at $49/month, Level 2 at $149/month", c["price"]),
+        ("Pricing", "Planned: Level 1 at $49/month, Level 2 from $299/month", c["price"]),
         ("Available", "Early access planned for 2027", "Available now"),
     ]
     trs = "".join(f'<tr><td>{E(a)}</td><td class="lyn">{E(b)}</td><td>{E(d)}</td></tr>' for a, b, d in rows)
     faqs = [
         (f"What is {n}?", c["what"]),
-        (f"How is Lyniro different from {n}?", "Lyniro is narrower and built for small teams. Instead of a platform your team configures and runs, it's an AI onboarding manager that builds plans, follows up with customers, reads their replies and escalates blockers, alongside the CRM you already use. It is in development, with early access planned for 2027." if onboard or slug == "dock" else f"{n} covers the whole customer lifecycle. Lyniro focuses only on onboarding, where many problems start, and does the follow-up work itself. Teams that need full health scoring and renewal management will want a customer success platform; teams whose gap is getting new customers live may only need Lyniro."),
+        (f"How is Lyniro different from {n}?", "Lyniro is narrower and built for small teams. Instead of a platform your team configures and runs, it's an AI onboarding specialist that builds plans, follows up with customers, reads their replies and escalates blockers, alongside the CRM you already use. It is in development, with early access planned for 2027." if onboard or slug == "dock" else f"{n} covers the whole customer lifecycle. Lyniro focuses only on onboarding, where many problems start, and does the follow-up work itself. Teams that need full health scoring and renewal management will want a customer success platform; teams whose gap is getting new customers live may only need Lyniro."),
         (f"Should I choose {n} or Lyniro?", f"{n} is the better fit for {c['best'][0].lower() + c['best'][1:]} Lyniro is the better fit if you're a small team that wants an AI to handle onboarding follow-up, bought self-serve at a low monthly price."),
     ]
     desc = f"Lyniro vs {n}, compared honestly: what each is built for, how they use AI, pricing and which suits small B2B SaaS onboarding teams. Checked {CHECKED}."
@@ -251,7 +251,7 @@ def alt_page(slug):
         cards += card(P[s], rank="Alternative", vs_slug=s if s != "crm" else None)
     faqs = [
         (f"Why do teams look for {n} alternatives?", " ".join(why)),
-        (f"What is a good {n} alternative for a small team?", "For a small B2B SaaS team, the cheapest option is your CRM plus a shared checklist, at the cost of doing the follow-up yourself. Lyniro is being built for exactly this case: a self-serve AI onboarding manager from a planned $49 a month that does the follow-up alongside your CRM."),
+        (f"What is a good {n} alternative for a small team?", "For a small B2B SaaS team, the cheapest option is your CRM plus a shared checklist, at the cost of doing the follow-up yourself. Lyniro is being built for exactly this case: a self-serve AI onboarding specialist from a planned $49 a month that does the follow-up alongside your CRM."),
         ("Is Lyniro available yet?", "Not yet. Lyniro is in development, with early access planned for 2027. You can join the early access list on lyniro.com; there's no sales call."),
     ]
     desc = f"{n} alternatives for B2B SaaS teams: {', '.join(P[s]['name'] for s in alts if s != 'crm')} and Lyniro, compared on what they do, who they suit and pricing. Checked {CHECKED}."
@@ -284,11 +284,11 @@ PRODUCT = {
    q1=("What is customer onboarding software?", "Customer onboarding software helps a company get new customers from signed contract to live use of the product: planning the steps, collecting information, tracking progress and following up. Lyniro is AI customer onboarding software being built to do the follow-up work itself and escalate to your team when a person is needed.")),
  "saas-onboarding-software": dict(crumb="SaaS Onboarding Software",
    h1="SaaS onboarding software for teams onboarding more customers than they have people",
-   sub="Lyniro handles the customer onboarding work after a SaaS deal closes: plans, follow-ups, replies and escalations. It's not an in-app product tour tool. It's an AI onboarding manager working alongside your CRM.",
+   sub="Lyniro handles the customer onboarding work after a SaaS deal closes: plans, follow-ups, replies and escalations. It's not an in-app product tour tool. It's an AI onboarding specialist working alongside your CRM.",
    q1=("Is Lyniro a product tour or in-app onboarding tool?", "No. Lyniro handles B2B customer onboarding after the sale: getting a new customer's team set up, data in and the product live. Tools such as product tour builders handle in-app user onboarding and can be used alongside Lyniro.")),
  "client-onboarding-software": dict(crumb="Client Onboarding Software",
    h1="Client onboarding software for B2B SaaS teams",
-   sub="Lyniro is an AI onboarding manager for software companies. It plans each new client's onboarding, follows up with the right people, understands their replies and hands blockers to your team, without replacing your CRM.",
+   sub="Lyniro is an AI onboarding specialist for software companies. It plans each new client's onboarding, follows up with the right people, understands their replies and hands blockers to your team, without replacing your CRM.",
    q1=("Who is Lyniro's client onboarding software for?", "B2B software companies with roughly 10 to 200 employees whose onboarding team (often one to ten people) handles more new clients than it can personally chase. It is not designed for agencies' project management or for large enterprise implementations.")),
  "customer-success-software": dict(crumb="Customer Success Software",
    h1="Customer success software that starts where churn starts: onboarding",
@@ -310,7 +310,7 @@ def product_page(slug):
     faqs = [d["q1"],
             ("Do I need to replace my CRM?", "No. Lyniro is designed to work alongside the CRM you already use. At early access you start by importing customers from a CSV export; direct CRM sync is planned."),
             ("Will the AI email my customers without my approval?", "Only routine reminders. Lyniro is being designed to send routine reminders automatically, while personalised or sensitive messages wait for your approval. Every action is recorded in an activity log."),
-            ("What will it cost?", "Planned pricing is $49 per month for Level 1, AI Coordinator, which plans, follows up, reads replies and escalates, and $149 per month for Level 2, AI Specialist, which adds a company knowledge base and an AI that answers customers' routine questions. Both have a planned 14-day free trial. Level 3, AI Implementation Engineer, from $299 per month, is a future idea and is not being built yet. Prices may change before launch."),
+            ("What will it cost?", "Planned pricing starts at $299 per month for Level 2, AI Onboarding Specialist, which holds onboarding conversations with your customers, guides them through setup and answers from your knowledge base, with AI onboarding calls and a monthly voice allowance in development. Level 1, AI Onboarding Coordinator, at $49 per month, plans, follows up, reads replies and escalates. Both have a planned 14-day free trial. Level 3, AI Implementation Engineer, from $799 per month, is a future idea and is not being built yet. Prices may change before launch."),
             ("When is it available?", "Lyniro is in development, with early access planned for 2027. You can join the early access list without a sales call.")]
     desc = d["sub"][:155].rsplit(" ", 1)[0] + "…" if len(d["sub"]) > 158 else d["sub"]
     crumbs = [("Lyniro", "https://lyniro.com/"), (d["crumb"], f"https://lyniro.com/{path}/")]

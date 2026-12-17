@@ -5,10 +5,10 @@
 CHECKED = "December 2026"
 
 LYNIRO = dict(
-    name="Lyniro", slug=None, cat="AI onboarding manager (in development)",
-    what="Lyniro is an AI onboarding manager for small B2B SaaS teams. It builds each customer's onboarding plan, sends follow-ups that fit where they are, reads replies, detects blockers and hands anything that needs a person to your team, alongside the CRM you already use.",
+    name="Lyniro", slug=None, cat="AI onboarding specialist (in development)",
+    what="Lyniro is an AI onboarding specialist for small B2B SaaS teams. It builds each customer's onboarding plan, sends follow-ups that fit where they are, reads replies, detects blockers and hands anything that needs a person to your team, alongside the CRM you already use.",
     best="Teams of one to ten people onboarding more customers each month than they can personally chase, who want something self-serve and low-cost rather than another platform to run.",
-    price="Planned: Level 1, AI Coordinator, $49/month and Level 2, AI Specialist, $149/month, each with a 14-day free trial. Level 3, AI Implementation Engineer, from $299/month, is a future idea. Early access planned for 2027.",
+    price="Planned: Level 2, AI Onboarding Specialist, from $299/month with an included voice allowance, and Level 1, AI Onboarding Coordinator, $49/month, each with a 14-day free trial. Level 3, AI Implementation Engineer, from $799/month, is a future idea. Early access planned for 2027.",
     url="/",
 )
 
