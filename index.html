@@ -1284,7 +1284,7 @@ function handleWaitlist(e) {
 
   // text/plain keeps this a "simple" request (no CORS preflight). Apps Script web
   // app responses are readable cross-origin, so success is shown only when the
-  // script confirms it. Any failure shows an error with an email fallback instead
+  // script returns {"ok": true}. Any failure shows an error with an email fallback instead
   // of a false "you're on the list".
   var btn = e.target.querySelector('button[type="submit"]');
   if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Joining…'; }
@@ -1299,7 +1299,9 @@ function handleWaitlist(e) {
   }).then(function (text) {
     var data = null;
     try { data = JSON.parse(text); } catch (err) {}
-    if (data && (data.ok === false || data.success === false || data.result === 'error')) throw new Error('rejected');
+    // Only an explicit {"ok": true} from the Apps Script counts as saved. An HTML
+    // page, an empty body or anything else is treated as a failure.
+    if (!data || data.ok !== true) throw new Error('not confirmed');
     showOk();
     try { (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup_success', signup_page: payload.source }); } catch (err) {}
   }).catch(function () {
