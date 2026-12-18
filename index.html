@@ -515,7 +515,7 @@ footer{background:#0A0F1E;padding:52px 28px 28px;}
   nav.nav-open .nav-links a{padding:12px 0;border-bottom:1px solid var(--border);font-size:16px}
 }
 @media(max-width:600px){.setup-grid{grid-template-columns:1fr}}
-</style>
+.lily-video{max-width:880px;margin:48px auto 0;text-align:center;}.lily-video h3{font-size:1.35rem;margin:0 0 8px;}.lily-video>p:first-of-type{color:#4B5563;margin:0 auto 18px;max-width:680px;line-height:1.6;}.lily-video video{width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(15,27,61,.15);background:#0F1B3D;}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lyniro","item":"https://lyniro.com/"},{"@type":"ListItem","position":2,"name":"Customer Onboarding Software","item":"https://lyniro.com/customer-onboarding-software/"}]}</script>
 </head>
 <body>
@@ -900,6 +900,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </aside>
     </div>
     <p class="hours-note"><strong>How 24/7 is planned to work:</strong> chat, portal and email replies at any hour, and customers able to call in at any time. Lyniro is designed to place outbound calls only during the customer's business hours. Sensitive questions such as pricing, contracts and complaints get a holding reply, and the real answer comes from your team.</p>
+    <div class="lily-video" id="meet-lily">
+      <h3>Meet Lily: a sample onboarding session</h3>
+      <p>A 90-second concept preview of Lily, Lyniro's AI onboarding specialist, setting up a 30-day onboarding plan with a new customer, catching a conflict in their documents and flagging two items for their team. Scripted, AI-generated dialogue with a fictional customer, showing planned behaviour.</p>
+      <video id="lily-video" controls preload="none" playsinline poster="/media/meet-lily-poster.jpg" width="1280" height="720" aria-label="Meet Lily, a simulated onboarding session">
+        <source src="/media/meet-lily.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="/media/meet-lily.mp4">Download it instead</a>.
+      </video>
+      <p class="sim-label">Simulation: scripted AI-generated dialogue in a simulated workspace. Lyniro is in development.</p>
+    </div>
   </div>
 </section>
 
@@ -1417,6 +1426,11 @@ function showOk() {
   });
   calc();
 })();
+
+// Meet Lily video events
+(function(){var v=document.getElementById('lily-video');if(!v)return;var dl=window.dataLayer=window.dataLayer||[];var started=false;
+v.addEventListener('play',function(){if(!started){started=true;try{dl.push({event:'lily_video_play'});}catch(e){}}});
+v.addEventListener('ended',function(){try{dl.push({event:'lily_video_complete'});}catch(e){}});})();
 </script>
 
 </body>
