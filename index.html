@@ -515,7 +515,7 @@ footer{background:#0A0F1E;padding:52px 28px 28px;}
   nav.nav-open .nav-links a{padding:12px 0;border-bottom:1px solid var(--border);font-size:16px}
 }
 @media(max-width:600px){.setup-grid{grid-template-columns:1fr}}
-.lily-video{max-width:880px;margin:48px auto 0;text-align:center;}.lily-video h3{font-size:1.35rem;margin:0 0 8px;}.lily-video>p:first-of-type{color:#4B5563;margin:0 auto 18px;max-width:680px;line-height:1.6;}.lily-video video{width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(15,27,61,.15);background:#0F1B3D;}</style>
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;}.hero .hero-grid h1{font-size:clamp(38px,4.2vw,58px);letter-spacing:-2px;}.hero-grid .hero-stats div{min-width:0;}.lily-video{margin:0;}.lily-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid var(--blue-mid);padding:6px 14px;border-radius:100px;margin-bottom:14px;}.lily-play{font-size:10px;}.lily-video video{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 24px 72px rgba(10,15,30,.14),0 0 0 1px var(--border);background:#0F1B3D;}.lily-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;}@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:36px;}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lyniro","item":"https://lyniro.com/"},{"@type":"ListItem","position":2,"name":"Customer Onboarding Software","item":"https://lyniro.com/customer-onboarding-software/"}]}</script>
 </head>
 <body>
@@ -557,36 +557,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-glow"></div>
   <div class="hero-inner">
 
-    <div class="hero-badge">
-      <div class="badge-dot"></div>
-      AI customer onboarding specialist &middot; early access 2027
-    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        AI customer onboarding specialist &middot; early access 2027
+      </div>
 
-    <h1>Onboard customers.<br><em>Even while your team sleeps.</em></h1>
+      <h1>Onboard customers.<br><em>Even while your team sleeps.</em></h1>
 
-    <p class="hero-sub">
-      Give every new customer a dedicated AI onboarding specialist. Lyniro is being built to <strong>collect information, guide setup, answer questions and follow up</strong> across chat, voice and guided screen sharing. Your team steps in only when needed.
-    </p>
-    <div class="hero-stats">
-      <div><strong>24/7</strong><span>AI assistance, planned</span></div>
-      <div><strong>3 channels</strong><span>Chat, voice and guided screen sharing</span></div>
-    </div>
+      <p class="hero-sub">
+        Give every new customer a dedicated AI onboarding specialist. Lyniro is being built to <strong>collect information, guide setup, answer questions and follow up</strong> across chat, voice and guided screen sharing. Your team steps in only when needed.
+      </p>
+      <div class="hero-stats">
+        <div><strong>24/7</strong><span>AI assistance, planned</span></div>
+        <div><strong>3 channels</strong><span>Chat, voice and guided screen sharing</span></div>
+      </div>
 
-    <div class="hero-actions">
-      <a href="#early-access" class="btn-hero">Join early access</a>
-      <a href="#how-it-works" class="btn-ghost">See how it works</a>
-    </div>
-    <p class="hero-microcopy"><span>Product in development.</span> Planned from $49/month &middot; 14-day free trial at launch &middot; No CRM migration &middot; No sales call needed</p>
-
-    <!-- MEET LILY VIDEO -->
-    <div class="lily-video" id="meet-lily">
-      <h3>Meet Lily: a sample onboarding session</h3>
-      <p>A 90-second concept preview of Lily, Lyniro's AI onboarding specialist, setting up a 30-day onboarding plan with a new customer, catching a conflict in their documents and flagging two items for their team. Scripted, AI-generated dialogue with a fictional customer, showing planned behaviour.</p>
-      <video id="lily-video" controls preload="none" playsinline poster="/media/meet-lily-poster.jpg" width="1280" height="720" aria-label="Meet Lily, a simulated onboarding session">
-        <source src="/media/meet-lily.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="/media/meet-lily.mp4">Download it instead</a>.
-      </video>
-      <p class="sim-label">Simulation: scripted AI-generated dialogue in a simulated workspace. Lyniro is in development.</p>
+      <div class="hero-actions">
+        <a href="#early-access" class="btn-hero">Join early access</a>
+        <a href="#how-it-works" class="btn-ghost">See how it works</a>
+      </div>
+      <p class="hero-microcopy"><span>Product in development.</span> Planned from $49/month &middot; 14-day free trial at launch &middot; No CRM migration &middot; No sales call needed</p>
+      </div>
+      <div class="hero-media">
+      <div class="lily-video" id="meet-lily">
+        <div class="lily-eyebrow"><span class="lily-play" aria-hidden="true">&#9654;</span> Meet Lily &middot; 90-second concept preview</div>
+        <video id="lily-video" controls preload="none" playsinline poster="/media/meet-lily-poster.jpg" width="1280" height="720" aria-label="Meet Lily, a simulated onboarding session: Lily sets up a 30-day onboarding plan, catches a conflict in the customer's documents and flags two items for their team">
+          <source src="/media/meet-lily.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="/media/meet-lily.mp4">Download it instead</a>.
+        </video>
+        <p class="lily-note">Lily sets up a new customer's onboarding plan, catches a conflict in their documents and flags two items for the team. Scripted, AI-generated simulation with a fictional customer.</p>
+      </div>
+      </div>
     </div>
 
     <!-- PRODUCT PREVIEW -->
