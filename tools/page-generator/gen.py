@@ -193,6 +193,8 @@ def vs_page(slug):
         (f"Should I choose {n} or Lyniro?", f"{n} is the better fit for {c['best'][0].lower() + c['best'][1:]} Lyniro is the better fit if you're a small team that wants an AI to handle onboarding conversations and follow-up, bought self-serve at a low monthly price."),
     ]
     desc = f"Lyniro vs {n}, compared honestly: what each is built for, how they use AI, pricing and which suits small B2B SaaS onboarding teams. Checked {CHECKED}."
+    if len(desc) > 158:
+        desc = f"Lyniro vs {n}: what each is built for, how they use AI, pricing and which suits small B2B SaaS onboarding teams. Checked {CHECKED}."
     crumbs = [("Lyniro", "https://lyniro.com/"), (f"Lyniro vs {n}", f"https://lyniro.com/{path}/")]
     rel = [("Comparison", f"{n} alternatives", f"/alternatives/{slug}/")]
     if slug in BLOG_ALT: rel.append(("Guide", f"Best {n} alternatives (blog)", BLOG_ALT[slug]))
@@ -256,6 +258,8 @@ def alt_page(slug):
         ("Is Lyniro available yet?", "Not yet. Lyniro is in development, with early access planned for 2027. You can join the early access list on lyniro.com; there's no sales call."),
     ]
     desc = f"{n} alternatives for B2B SaaS teams: {', '.join(P[s]['name'] for s in alts if s != 'crm')} and Lyniro, compared on what they do, who they suit and pricing. Checked {CHECKED}."
+    if len(desc) > 158:
+        desc = f"{n} alternatives for B2B SaaS teams: {', '.join(P[s]['name'] for s in alts if s != 'crm')} and Lyniro, compared on fit and pricing. Checked {CHECKED}."
     crumbs = [("Lyniro", "https://lyniro.com/"), (f"{n} Alternatives", f"https://lyniro.com/{path}/")]
     rel = [("Comparison", f"Lyniro vs {n}", f"/vs/{slug}/")]
     if slug in BLOG_ALT: rel.append(("Guide", f"Best {n} alternatives (blog)", BLOG_ALT[slug]))

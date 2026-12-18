@@ -13,7 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Customer Onboarding Specialist for B2B SaaS | Lyniro</title>
-<meta name="description" content="Lyniro is an AI customer onboarding specialist for B2B SaaS teams. It is being built to hold onboarding conversations, guide customers through setup, follow up on open tasks and bring your team in when a person is needed. In development.">
+<meta name="description" content="Lyniro is an AI customer onboarding specialist for B2B SaaS, being built to guide customers through setup, answer questions and follow up 24/7. In development.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://lyniro.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -396,7 +396,7 @@ footer{background:#0A0F1E;padding:52px 28px 28px;}
 .bdg-grey{background:#F3F4F6;color:var(--mid);}
 .pricing-grid.three{grid-template-columns:repeat(3,1fr);max-width:960px;margin:0 auto;}
 .price-pop-label{white-space:nowrap;}
-.price-card.later{background:var(--bg);}
+.price-card.later{background:var(--bg);opacity:.8;transform:scale(.96);}
 .price-trial{font-size:13px;font-weight:600;color:var(--green);margin-bottom:14px;}
 .ai-card{margin-top:14px;background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:12px;padding:16px 18px;}
 .ai-card-lbl{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
@@ -502,6 +502,19 @@ footer{background:#0A0F1E;padding:52px 28px 28px;}
 @media(max-width:860px){.ch-wrap,.calc{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr}.chat,.phone-card,.video-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.msg,.did li{transition:none}.typing i{animation:none}}
 
+.setup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.setup-step{background:white;border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.setup-step span{font-size:13px;font-weight:800;color:var(--blue);}
+.setup-step h3{font-size:16px;font-weight:800;margin:6px 0;}
+.setup-step p{font-size:14px;color:var(--mid);line-height:1.55;}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:9px;width:40px;height:40px;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;margin-left:8px;}
+@media(max-width:960px){
+  .setup-grid{grid-template-columns:1fr 1fr}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+  nav.nav-open .nav-links{display:flex!important;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:white;border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(10,15,30,.08);padding:8px 28px 16px}
+  nav.nav-open .nav-links a{padding:12px 0;border-bottom:1px solid var(--border);font-size:16px}
+}
+@media(max-width:600px){.setup-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lyniro","item":"https://lyniro.com/"},{"@type":"ListItem","position":2,"name":"Customer Onboarding Software","item":"https://lyniro.com/customer-onboarding-software/"}]}</script>
 </head>
@@ -524,7 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="nav-logo-mark"><svg viewBox="0 0 14 14" fill="none" width="18" height="18"><path d="M2 2h4v10H2zM8 2h4v4H8zM8 9h4v3H8z" fill="white"/></svg></div>
       <span class="nav-logo-text">Lyniro</span>
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="site-nav-links">
       <a href="#how-it-works">How it works</a>
       <a href="#features">What it does</a>
       <a href="#demos" id="nav-demos">Demo</a>
@@ -534,6 +547,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <a href="#early-access" class="btn-blue btn-desk">Get early access</a>
     <a href="#early-access" class="btn-blue btn-mob">Early access &rarr;</a>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-links">&#9776;</button>
   </div>
 </nav>
 
@@ -551,7 +565,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1>Onboard customers.<br><em>Even while your team sleeps.</em></h1>
 
     <p class="hero-sub">
-      Lyniro is building an AI onboarding specialist designed to <strong>guide customers through setup, answer questions, collect missing information</strong> and escalate complex issues to your team. Your CRM stays exactly where it is.
+      Give every new customer a dedicated AI onboarding specialist. Lyniro is being built to <strong>collect information, guide setup, answer questions and follow up</strong> across chat, voice and guided screen sharing. Your team steps in only when needed.
     </p>
     <div class="hero-stats">
       <div><strong>24/7</strong><span>AI assistance, planned</span></div>
@@ -684,6 +698,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- HOW YOU SET UP LYNIRO -->
+<section id="setup">
+  <div class="sec-inner">
+    <div class="sec-hdr ctr">
+      <h2 class="sec-title">How you'll set Lyniro up</h2>
+      <p class="sec-sub">Lyniro learns your product and your process from you, so it doesn't guess. The planned self-serve setup takes four steps.</p>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-step"><span>01</span><h3>Add your product documentation</h3><p>Help articles, setup guides and FAQs. Lyniro answers only from what you approve, and says so when it doesn't know.</p></div>
+      <div class="setup-step"><span>02</span><h3>Define your onboarding workflow</h3><p>The milestones, tasks and information you need from each new customer, from kickoff to go-live.</p></div>
+      <div class="setup-step"><span>03</span><h3>Set approval and escalation rules</h3><p>Choose what Lyniro may send on its own, what waits for your approval, and who it brings in when it's stuck.</p></div>
+      <div class="setup-step"><span>04</span><h3>Introduce Lyniro to new customers</h3><p>Import customers from a CSV, and Lyniro takes it from there, with every action in your activity log.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- REPLY FEATURE -->
 <section class="sec-bg">
   <div class="sec-inner">
@@ -791,7 +821,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="diff-icon">&#128221;</div>
         <div class="diff-body">
           <h3>Automatic documentation and CRM updates</h3>
-          <p>A summary of every conversation, the tasks it changed and the next step, written back to your CRM so nobody has to type up notes.</p>
+          <p>A summary of every conversation, the tasks it changed and the next step, so nobody has to type up notes. At early access, customers come in from a CSV import; writing back to your CRM directly comes later.</p>
           <span class="diff-tag">Level 2 &middot; in development</span>
         </div>
       </div>
@@ -838,7 +868,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="tline"><b>Maya:</b> Sure. I'm stuck on service areas: it won't take one of our ZIP codes.</p>
             <p class="tline"><b>Lyniro:</b> Let's look. ZIP codes need five digits, and 7860 has four. Did you mean 78660, Pflugerville?</p>
             <p class="tline"><b>Maya:</b> Yes, that's the one.</p>
-            <p class="tline"><b>Lyniro:</b> Done, I've updated it. Your service areas are complete, so the next step is your booking page. Want to do that now, or on Thursday?</p>
+            <p class="tline"><b>Lyniro:</b> Great. In Service areas, change 7860 to 78660 and click Save. … It's saved, and your service areas are complete. Next is your booking page: now, or on Thursday?</p>
           </div>
         </div>
         <div id="ch-video" role="tabpanel" aria-labelledby="tab-video" hidden>
@@ -850,7 +880,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li>Maya asks how to set up her account and shares her screen</li>
               <li>Lyniro sees the shared screen and talks her through the setup, step by step</li>
               <li>She hits a problem: one ZIP code won't save</li>
-              <li>Lyniro spots the cause and fixes it with her, or brings in a person from the Lily Rose team</li>
+              <li>Lyniro spots the cause and talks her through the fix, or brings in a person from the Lily Rose team</li>
               <li>After the call, Lyniro updates the onboarding plan and writes a summary</li>
             </ol>
           </div>
@@ -864,7 +894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li>Checked the staff file: 2 problems found, task kept open until fixed</li>
           <li>Answered an integrations question from the knowledge base</li>
           <li>Sent the discount request to Sam for approval; no promise made</li>
-          <li>Booked Thursday's session, scheduled a reminder, updated the plan and emailed a recap</li>
+          <li>Booked Thursday's session (calendar booking planned), scheduled a reminder, updated the plan and emailed a recap</li>
         </ul>
         <div class="did-foot">Your team's part: one approval, whenever they're back<span>The rest is designed to happen overnight, without anyone staying up.</span></div>
       </aside>
@@ -983,7 +1013,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="principles">
         <div class="principle"><strong>Self-serve by design</strong><span>Join, watch a walkthrough and start a trial without booking a call.</span></div>
         <div class="principle"><strong>You stay in control</strong><span>Approve personalised and sensitive messages, set limits, and see every action the AI takes.</span></div>
-        <div class="principle"><strong>Built for small teams</strong><span>For B2B SaaS teams onboarding more customers than they have people, not enterprise implementation projects.</span></div>
+        <div class="principle"><strong>Built for small teams</strong><span>For B2B software companies with 10 to 200 employees, onboarding more customers than they have people. Not enterprise implementation projects.</span></div>
       </div>
     </div>
   </div>
@@ -1060,6 +1090,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li>&#10003; Conversation summaries and CRM updates</li>
           <li>&#10003; Contextual human handoffs</li>
           <li>&#10003; Inbound and outbound AI onboarding calls, with an included voice allowance (in development)</li>
+          <li>&#10003; Guided screen-share sessions (planned; availability and pricing to be confirmed)</li>
         </ul>
       </div>
       <div class="price-card later">
@@ -1108,6 +1139,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </form>
     <p class="cta-trust">Free to join &nbsp;&#183;&nbsp; No credit card &nbsp;&#183;&nbsp; No sales call</p>
     <div class="cta-ok" id="cta-ok">&#10003; You're on the list. We'll reach out personally when your access is ready.</div>
+      <div id="cta-err" role="alert" style="display:none;margin-top:14px;font-size:14px;color:#FECACA;line-height:1.5;"></div>
   </div>
 </div>
 
@@ -1214,10 +1246,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // 1) Create a Google Sheet (see SETUP_INSTRUCTIONS.md for full guide).
 // 2) Deploy a Google Apps Script as a web app and paste its URL below.
 // 3) Until WAITLIST_WEBHOOK_URL is filled in, submissions fall back to
-//    a mailto: to hello@lyniro.com so no signups are lost.
+//    a mailto: to hello@getlyniro.com so no signups are lost.
 // =====================================================================
 const WAITLIST_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw5tsQ7ir5O4XWNamizgujKOHL7i120w1ewn-y4siOdrtYVkm98EJSWSEh_UW4ciQ/exec'; // <-- paste your Apps Script web app URL here
-const WAITLIST_FALLBACK_EMAIL = 'hello@lyniro.com';
+const WAITLIST_FALLBACK_EMAIL = 'hello@getlyniro.com';
 
 function handleWaitlist(e) {
   e.preventDefault();
@@ -1250,20 +1282,41 @@ function handleWaitlist(e) {
     return;
   }
 
-  // no-cors + text/plain avoids CORS preflight; Apps Script reads e.postData.contents.
+  // text/plain keeps this a "simple" request (no CORS preflight). Apps Script web
+  // app responses are readable cross-origin, so success is shown only when the
+  // script confirms it. Any failure shows an error with an email fallback instead
+  // of a false "you're on the list".
+  var btn = e.target.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Joining…'; }
   fetch(WAITLIST_WEBHOOK_URL, {
     method: 'POST',
-    mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
-  }).then(function () {
+    body: JSON.stringify(payload),
+    redirect: 'follow'
+  }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
+  }).then(function (text) {
+    var data = null;
+    try { data = JSON.parse(text); } catch (err) {}
+    if (data && (data.ok === false || data.success === false || data.result === 'error')) throw new Error('rejected');
     showOk();
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup_success', signup_page: payload.source }); } catch (err) {}
   }).catch(function () {
-    window.location.href = 'mailto:' + WAITLIST_FALLBACK_EMAIL +
-      '?subject=' + encodeURIComponent('Early access request') +
-      '&body=' + encodeURIComponent('Email: ' + email);
-    showOk();
+    if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Join early access'; }
+    showError(email, tool, payload.source);
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup_error' }); } catch (err) {}
   });
+}
+
+function showError(email, tool, page) {
+  var el = document.getElementById('cta-err');
+  if (!el) return;
+  var href = 'mailto:' + WAITLIST_FALLBACK_EMAIL +
+    '?subject=' + encodeURIComponent('Early access request') +
+    '&body=' + encodeURIComponent('Email: ' + email + '\nCurrent tool: ' + (tool || '(not specified)') + '\nPage: ' + page);
+  el.innerHTML = 'Sorry, we couldn\'t save your signup just now. Please try again, or <a href="' + href + '">email us at ' + WAITLIST_FALLBACK_EMAIL + '</a> and we\'ll add you.';
+  el.style.display = 'block';
 }
 
 function showOk() {
@@ -1277,6 +1330,18 @@ function showOk() {
 <script>
 // Three-channel demo, results calculator and analytics events (dataLayer for GTM)
 (function () {
+  var navEl = document.querySelector('nav'), tog = document.querySelector('.nav-toggle');
+  if (navEl && tog) {
+    tog.addEventListener('click', function () {
+      var open = navEl.classList.toggle('nav-open');
+      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tog.innerHTML = open ? '&#10005;' : '&#9776;';
+    });
+    navEl.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { navEl.classList.remove('nav-open'); tog.setAttribute('aria-expanded', 'false'); tog.innerHTML = '&#9776;'; });
+    });
+  }
+
   var dl = window.dataLayer = window.dataLayer || [];
   function track(ev, params) { try { dl.push(Object.assign({ event: ev }, params || {})); } catch (e) {} }
 
