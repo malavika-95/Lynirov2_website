@@ -517,6 +517,7 @@ footer{background:#0A0F1E;padding:52px 28px 28px;}
 @media(max-width:600px){.setup-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lyniro","item":"https://lyniro.com/"},{"@type":"ListItem","position":2,"name":"Customer Onboarding Software","item":"https://lyniro.com/customer-onboarding-software/"}]}</script>
+<link rel="stylesheet" href="lily-demo.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -574,7 +575,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="hero-actions">
       <a href="#early-access" class="btn-hero">Join early access</a>
-      <a href="#how-it-works" class="btn-ghost">See how it works</a>
+      <a href="#lily-demo" class="btn-ghost">See Lily in action</a>
     </div>
     <p class="hero-microcopy"><span>Product in development.</span> Planned from $49/month &middot; 14-day free trial at launch &middot; No CRM migration &middot; No sales call needed</p>
 
@@ -830,6 +831,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- THREE-CHANNEL DEMO: one onboarding specialist, three ways to talk -->
+<!-- LILY FLAGSHIP RECORDED CONCEPT PREVIEW -->
+<section id="lily-demo" aria-labelledby="ld-title">
+  <div class="ld-wrap">
+    <div class="ld-heading">
+      <div><p class="ld-kicker">Meet Lily</p><h2 id="ld-title">Your new customer. Lily does the setup.</h2><p class="ld-intro">Watch Lyniro's AI onboarding specialist prepare a workflow, resolve a conflicting instruction and leave the decisions with your team.</p></div>
+      <p class="ld-disclosure">Concept preview · Scripted AI-generated conversation and simulated workspace. No live customer data or actions.</p>
+    </div>
+    <div class="ld-player">
+      <div class="ld-bar"><span class="ld-brand"><span class="ld-mark" aria-hidden="true">L</span> Lyniro / Onboarding session</span><span class="ld-sim">Concept preview</span></div>
+      <div class="ld-main">
+        <div class="ld-conversation">
+          <div class="ld-person"><div class="ld-orb" aria-hidden="true">L</div><div><b>Lily</b><small>AI onboarding specialist</small></div></div>
+          <div class="ld-wave" aria-hidden="true"></div>
+          <div class="ld-speaking" id="ld-speaker">Lily</div>
+          <div class="ld-caption" id="ld-caption">Hi James! I'm Lily, your AI onboarding specialist. How's your morning going?</div>
+          <div class="ld-call-note">James · New customer<br><span id="ld-audio-note">Captioned preview · recording pending</span></div>
+        </div>
+        <div class="ld-workspace">
+          <div class="ld-worktop"><div><h3>Customer onboarding</h3><p class="ld-sub" id="ld-work-sub">James's team · Draft workflow</p></div><span class="ld-state" id="ld-state">Getting started</span></div>
+          <div class="ld-grid">
+            <div class="ld-panel"><h4>Onboarding milestones</h4><ol class="ld-milestones" id="ld-milestones"></ol><p class="ld-empty" id="ld-empty">Waiting for workflow setup.</p></div>
+            <div class="ld-panel"><h4>Activity &amp; decisions</h4><div id="ld-events"><p class="ld-empty">Lily is preparing the session.</p></div></div>
+          </div>
+          <div class="ld-summary" id="ld-summary" hidden><b>Session recap · Ready for review</b><ul><li>5 milestones in a 30-day onboarding plan</li><li>Customer Success owns training</li><li>Review Sarah's invitation and update the outdated checklist</li></ul></div>
+        </div>
+      </div>
+      <div class="ld-controls">
+        <div class="ld-controlrow"><button class="ld-play" id="ld-play" type="button">Play preview</button><input class="ld-seek" id="ld-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Preview timeline"><span class="ld-time" id="ld-time">0:00</span></div>
+        <div class="ld-chapters" aria-label="Jump to a scene"><button type="button" class="ld-chapter" data-scene="0">Meet Lily</button><button type="button" class="ld-chapter" data-scene="2">Build workflow</button><button type="button" class="ld-chapter" data-scene="4">Catch conflict</button><button type="button" class="ld-chapter" data-scene="6">Session recap</button></div>
+      </div>
+      <audio id="ld-audio" preload="metadata" hidden></audio>
+    </div>
+    <div class="ld-foot"><p>One example of the AI-led onboarding experience in development.</p><a href="#early-access">Join early access</a></div>
+    <details class="ld-transcript"><summary>Read the full conversation</summary><div id="ld-transcript-text"></div></details>
+  </div>
+</section>
+
 <section class="sec-bg" id="demos">
   <div class="sec-inner">
     <div class="sec-hdr ctr">
@@ -1419,5 +1457,6 @@ function showOk() {
 })();
 </script>
 
+<script src="lily-demo.js" defer></script>
 </body>
 </html>
