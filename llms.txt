@@ -13,6 +13,7 @@ Planned capabilities:
 - Blocker detection and escalation to the right person, with the full thread attached
 - Routine reminders sent automatically; personalised or sensitive messages need human approval before sending
 - A lightweight customer portal (Level 1) where customers see their tasks and progress and submit information
+- Planned: 24/7 replies by chat, portal and email; outbound calls designed for the customer's business hours only; sensitive questions go to the team
 - An activity log of every action the AI takes
 - Level 2: onboarding conversations, personalised implementation walkthroughs, knowledge-base answers, information collection and validation, conversation summaries, CRM updates and contextual human handoffs
 - Level 2, in development: inbound and outbound AI onboarding calls, with AI and recording disclosure at the start of every call
