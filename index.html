@@ -1149,6 +1149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <form class="cta-form" id="waitlist-form" onsubmit="handleWaitlist(event)">
       <input type="email" class="cta-input" id="w-email" name="email" placeholder="Work email address" required>
       <select id="w-tool" name="currentTool" class="cta-select"><option value="" disabled selected>What are you using for onboarding today?</option><option value="spreadsheets">Spreadsheets / email</option><option value="notion">Notion or similar</option><option value="asana">Asana / Monday / ClickUp</option><option value="dock">Dock</option><option value="rocketlane">Rocketlane</option><option value="guidecx">GuideCX</option><option value="arrows">Arrows</option><option value="other">Something else</option></select>
+      <input type="text" name="website" id="w-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" placeholder="Leave this empty">
       <button type="submit" class="btn-white">Join early access</button>
     </form>
     <p class="cta-trust">Free to join &nbsp;&#183;&nbsp; No credit card &nbsp;&#183;&nbsp; No sales call</p>
@@ -1255,6 +1256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
+window.__lyniroLoadedAt = Date.now();
 // =====================================================================
 // WAITLIST SETUP
 // 1) Create a Google Sheet (see SETUP_INSTRUCTIONS.md for full guide).
@@ -1279,7 +1281,9 @@ function handleWaitlist(e) {
     source: window.location.pathname || '/',
     referrer: document.referrer || '',
     timestamp: new Date().toISOString(),
-    userAgent: navigator.userAgent
+    userAgent: navigator.userAgent,
+    website: (document.getElementById('w-website') || {}).value || '',
+    elapsedMs: Date.now() - (window.__lyniroLoadedAt || Date.now())
   };
 
   // No webhook configured yet -- fall back to mailto so signups still reach inbox.
