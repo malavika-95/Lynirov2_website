@@ -3,8 +3,48 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.lyniro.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lyniro.com"
+        }
+      ],
       "destination": "https://lyniro.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/alternatives/onramp",
+      "destination": "/blog/onramp-alternatives/",
+      "permanent": true
+    },
+    {
+      "source": "/alternatives/onramp/",
+      "destination": "/blog/onramp-alternatives/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/decision-maker-dropout",
+      "destination": "/blog/onboarding-risk-management/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/decision-maker-dropout/",
+      "destination": "/blog/onboarding-risk-management/",
+      "permanent": true
+    },
+    {
+      "source": "/lyniro_v4/lyniro_v4/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/lyniro_v4/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/lyniro_v4",
+      "destination": "/",
       "permanent": true
     }
   ],
