@@ -333,6 +333,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li>Q&amp;A session completed with key users — owner: CSM</li>
   </ul>
 
+  <!-- Lily concept video (reused from the homepage; simulation label stays visible). Lazy: nothing loads until it's near the screen, and the video itself only on play. -->
+  <style>
+    .lily-embed{margin:40px 0;padding:24px;border:1px solid var(--blue-mid);border-radius:16px;background:var(--blue-pale);}
+    .lily-embed h3{font-size:20px;margin:0 0 6px;}
+    .lily-embed p{margin:0 0 14px;}
+    .lily-embed video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0B1020;}
+    .lily-embed .lily-embed-note{font-size:13px;color:var(--muted,#6B7280);line-height:1.6;margin:12px 0 16px;}
+    .lily-embed a.lily-embed-cta{display:inline-block;background:var(--blue);color:#fff;border:0;border-bottom:0;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:10px;}
+    .lily-embed a.lily-embed-cta:hover{background:var(--blue-dim);color:#fff;}
+    .lily-embed .lily-embed-meta{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:10px;}
+  </style>
+  <aside class="lily-embed" aria-labelledby="lily-embed-title">
+    <span class="lily-embed-meta">Concept preview &middot; 90 seconds &middot; No sign-up needed</span>
+    <h3 id="lily-embed-title">What if an AI specialist handled the repetitive parts of onboarding?</h3>
+    <p>See how Lily is designed to guide a new customer, track progress and flag what needs a person.</p>
+    <video class="lily-embed-video" controls preload="none" playsinline width="1280" height="720" data-poster="/media/meet-lily-poster.jpg" aria-label="Meet Lily, a simulated onboarding session: Lily sets up a 30-day onboarding plan, catches a conflict in the customer's documents and flags two items for their team">
+      <source data-src="/media/meet-lily.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="/media/meet-lily.mp4">Download it instead</a>.
+    </video>
+    <p class="lily-embed-note">Scripted, AI-generated simulation with a fictional customer. Lyniro is in development; this is not a recording of the live product.</p>
+    <a href="/#early-access" class="lily-embed-cta">Get early access &rarr;</a>
+  </aside>
+
   <h2 id="stage-4">Stage 4: Go-Live</h2>
   <p>Go-live is the milestone that marks the end of onboarding and the beginning of the ongoing customer relationship. It should feel like an event, not just the last item on a checklist.</p>
 
@@ -403,5 +426,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="footer-copy">© 2026 Lyniro. All rights reserved.</span>
   </div>
 </footer>
+<script>
+// Lily concept video: lazy load and analytics events for GTM (same event names as the homepage, plus where it was watched).
+(function(){
+  var v=document.querySelector('.lily-embed-video'); if(!v) return;
+  var dl=window.dataLayer=window.dataLayer||[], where=location.pathname, started=false, half=false, done=false;
+  function load(){ if(v.dataset.loaded) return; v.dataset.loaded='1'; v.poster=v.dataset.poster; var s=v.querySelector('source'); s.src=s.dataset.src; v.load(); }
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ load(); io.disconnect(); } },{rootMargin:'300px'}); io.observe(v); } else { load(); }
+  function push(ev){ try{ dl.push({event:ev, video_location:where}); }catch(e){} }
+  v.addEventListener('play',function(){ if(!started){ started=true; push('lily_video_play'); } });
+  v.addEventListener('timeupdate',function(){ if(!half && v.duration && v.currentTime/v.duration>=0.5){ half=true; push('lily_video_50'); } });
+  v.addEventListener('ended',function(){ if(!done){ done=true; push('lily_video_complete'); } });
+  document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a[href*="#early-access"]'); if(a && started) push('early_access_click_after_video'); });
+})();
+</script>
+
 </body>
 </html>
