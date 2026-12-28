@@ -1318,6 +1318,7 @@ function handleWaitlist(e) {
     // page, an empty body or anything else is treated as a failure.
     if (!data || data.ok !== true) throw new Error('not confirmed');
     showOk();
+    try { localStorage.setItem('lyniro_joined', '1'); } catch (err) {}   // hides the blog's Lily card for this reader
     try { (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup_success', signup_page: payload.source }); } catch (err) {}
   }).catch(function () {
     if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Join early access'; }

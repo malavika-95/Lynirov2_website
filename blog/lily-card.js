@@ -45,9 +45,16 @@
     '.lcard-bar button{flex:1;display:flex;align-items:center;gap:10px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#111827;text-align:left;cursor:pointer;padding:4px 0;}' +
     '.lcard-bar b{flex:none;width:32px;height:32px;border-radius:50%;background:#2451FF;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;}' +
     '.lcard.open{max-height:calc(100vh - 40px);overflow:auto;}' +
+    '.lcard-min{position:absolute;top:8px;right:46px;width:36px;height:36px;border:0;background:transparent;font-size:20px;line-height:1;color:#6B7280;cursor:pointer;border-radius:8px;}' +
+    '.lcard-min:hover,.lcard-min:focus-visible{background:#EEF2FF;color:#111827;}' +
+    '.lcard:not(.open) .lcard-min{display:none;}' +
+    '.lcard.open .lcard-eyebrow,.lcard.open .lcard-title{margin-right:80px;}' +
     '@media (max-width:720px){' +
-      '.lcard,.lcard:not(.open){left:12px;right:12px;bottom:12px;width:auto;max-width:none;}' +
-      '.lcard.open{max-height:80vh;}' +
+      '.lcard:not(.open){left:auto;right:12px;bottom:12px;width:auto;max-width:calc(100vw - 24px);}' +
+      '.lcard:not(.open) .lcard-bar{padding:6px 44px 6px 8px;min-height:44px;}' +
+      '.lcard:not(.open) .lcard-bar span{font-size:13px;}' +
+      '.lcard:not(.open) .lcard-x{top:4px;right:4px;}' +
+      '.lcard.open{left:12px;right:12px;bottom:12px;width:auto;max-width:none;max-height:80vh;}' +
     '}';
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
@@ -55,7 +62,8 @@
   card.className = 'lcard'; card.setAttribute('aria-label', 'Meet Lily, Lyniro\u2019s AI onboarding specialist'); card.hidden = true;
   card.innerHTML =
     '<button type="button" class="lcard-x" aria-label="Close">&times;</button>' +
-    '<div class="lcard-bar"><button type="button" class="lcard-expand"><b aria-hidden="true">&#9654;</b><span>Meet Lily &middot; 90-second preview</span></button></div>' +
+    '<button type="button" class="lcard-min" aria-label="Minimise">&minus;</button>' +
+    '<div class="lcard-bar"><button type="button" class="lcard-expand"><b aria-hidden="true">&#9654;</b><span>Meet Lily &middot; 90s preview</span></button></div>' +
     '<div class="lcard-in">' +
       '<p class="lcard-eyebrow">Concept preview &middot; 90 seconds</p>' +
       '<p class="lcard-title">See how Lily is designed to handle the repetitive parts of onboarding</p>' +
@@ -93,6 +101,9 @@
   }
   card.querySelector('.lcard-x').addEventListener('click', function () { close('dismiss'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && shown && card.isConnected) close('dismiss'); });
+  card.querySelector('.lcard-min').addEventListener('click', function () {
+    card.classList.remove('open'); var v = card.querySelector('video'); if (v) v.pause(); push('lily_card_minimise');
+  });
   card.querySelector('.lcard-expand').addEventListener('click', function () {
     card.classList.add('open'); if (!card.dataset.opened) { card.dataset.opened = '1'; push('lily_card_open'); }
     var t = card.querySelector('.lcard-thumb'); if (t) t.style.backgroundImage = 'url(/media/meet-lily-poster.jpg)';
@@ -103,13 +114,23 @@
   // Play: in the card, or jump to the video already in the article.
   card.querySelector('.lcard-thumb').addEventListener('click', function () {
     if (!card.dataset.opened) { card.dataset.opened = '1'; push('lily_card_open'); }
-    if (inline) { close('used'); inline.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { inline.play(); } catch (e) {} return; }
+    if (inline) {
+      close('used');
+      if (!inline.dataset.loaded) {   // the in-article video loads lazily; load it now if the reader hasn't reached it
+        inline.dataset.loaded = '1'; inline.poster = inline.dataset.poster;
+        var src = inline.querySelector('source'); if (src && !src.src) src.src = src.dataset.src;
+        inline.load();
+      }
+      inline.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var ip = inline.play(); if (ip && ip.catch) ip.catch(function () {});
+      return;
+    }
     var v = document.createElement('video');
     v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = '/media/meet-lily-poster.jpg';
     v.setAttribute('aria-label', 'Meet Lily, a simulated onboarding session: Lily sets up a 30-day onboarding plan, catches a conflict in the customer\u2019s documents and flags two items for their team');
     v.src = '/media/meet-lily.mp4';
     var started = false, half = false, done = false;
-    v.addEventListener('play', function () { if (!started) { started = true; push('lily_video_play'); } });
+    v.addEventListener('play', function () { window.__lilyWatched = true; if (!started) { started = true; push('lily_video_play'); } });
     v.addEventListener('timeupdate', function () { if (!half && v.duration && v.currentTime / v.duration >= 0.5) { half = true; push('lily_video_50'); } });
     v.addEventListener('ended', function () { if (!done) { done = true; push('lily_video_complete'); } });
     this.replaceWith(v);
@@ -132,12 +153,12 @@
         if (!d || d.ok !== true) throw new Error('not confirmed');
         set('lyniro_joined', '1');
         card.querySelector('.lcard-join').innerHTML = '<div class="lcard-ok" role="status">&#10003; You\u2019re on the list. We\u2019ll email you when early access opens.</div>';
-        push('waitlist_signup_success', { signup_page: payload.source });
+        push('waitlist_signup_success', { signup_page: payload.source, watched_video: !!window.__lilyWatched });
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Get early access';
         err.innerHTML = 'That didn\u2019t go through. Try again, or email <a href="mailto:' + FALLBACK + '">' + FALLBACK + '</a>.'; err.hidden = false;
-        push('waitlist_signup_error', { signup_page: payload.source });
+        push('waitlist_signup_error', { signup_page: payload.source, watched_video: !!window.__lilyWatched });
       });
   });
 })();

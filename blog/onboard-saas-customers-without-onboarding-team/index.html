@@ -343,7 +343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function load(){ if(v.dataset.loaded) return; v.dataset.loaded='1'; v.poster=v.dataset.poster; var s=v.querySelector('source'); s.src=s.dataset.src; v.load(); }
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ load(); io.disconnect(); } },{rootMargin:'300px'}); io.observe(v); } else { load(); }
   function push(ev){ try{ dl.push({event:ev, video_location:where}); }catch(e){} }
-  v.addEventListener('play',function(){ if(!started){ started=true; push('lily_video_play'); } });
+  v.addEventListener('play',function(){ window.__lilyWatched=true; if(!started){ started=true; push('lily_video_play'); } });
   v.addEventListener('timeupdate',function(){ if(!half && v.duration && v.currentTime/v.duration>=0.5){ half=true; push('lily_video_50'); } });
   v.addEventListener('ended',function(){ if(!done){ done=true; push('lily_video_complete'); } });
   document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a[href*="#early-access"]'); if(a && started) push('early_access_click_after_video'); });
