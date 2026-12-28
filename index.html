@@ -1149,6 +1149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <form class="cta-form" id="waitlist-form" onsubmit="handleWaitlist(event)">
       <input type="email" class="cta-input" id="w-email" name="email" placeholder="Work email address" required>
       <select id="w-tool" name="currentTool" class="cta-select"><option value="" disabled selected>What are you using for onboarding today?</option><option value="spreadsheets">Spreadsheets / email</option><option value="notion">Notion or similar</option><option value="asana">Asana / Monday / ClickUp</option><option value="dock">Dock</option><option value="rocketlane">Rocketlane</option><option value="guidecx">GuideCX</option><option value="arrows">Arrows</option><option value="other">Something else</option></select>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="w-website">Website</label><input type="text" id="w-website" name="website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn-white">Join early access</button>
     </form>
     <p class="cta-trust">Free to join &nbsp;&#183;&nbsp; No credit card &nbsp;&#183;&nbsp; No sales call</p>
@@ -1280,7 +1281,12 @@ function handleWaitlist(e) {
     source: window.location.pathname || '/',
     referrer: document.referrer || '',
     timestamp: new Date().toISOString(),
-    userAgent: navigator.userAgent
+    userAgent: navigator.userAgent,
+    // Bot checks, read by the Apps Script: a hidden field only bots fill in, time on the page, and a marker
+    // that the signup came from the site's own form.
+    website: (document.getElementById('w-website') || {}).value || '',
+    msOnPage: Math.round(performance.now()),
+    client: 'lyniro-web-2'
   };
 
   // No webhook configured yet -- fall back to mailto so signups still reach inbox.
@@ -1318,6 +1324,7 @@ function handleWaitlist(e) {
     // page, an empty body or anything else is treated as a failure.
     if (!data || data.ok !== true) throw new Error('not confirmed');
     showOk();
+    try { localStorage.setItem('lyniro_joined', '1'); } catch (err) {}   // hides the blog's Lily card for this reader
     try { (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup_success', signup_page: payload.source }); } catch (err) {}
   }).catch(function () {
     if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Join early access'; }
