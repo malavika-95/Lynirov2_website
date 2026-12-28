@@ -71,6 +71,7 @@
       '<div class="lyw-join">' +
         '<form novalidate><label for="lyw-email" style="position:absolute;left:-9999px;">Work email (optional)</label>' +
         '<input id="lyw-email" type="email" name="email" autocomplete="email" placeholder="Work email (optional)">' +
+        '<div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="lyw-website">Website</label><input type="text" id="lyw-website" name="website" tabindex="-1" autocomplete="off"></div>' +
         '<button type="submit" class="lyw-go">Get early access</button></form>' +
         '<p class="lyw-small">We\u2019ll email you when early access opens. No sales calls. <a href="/privacy/">Privacy</a></p>' +
         '<div class="lyw-err" role="alert" hidden></div>' +
@@ -150,7 +151,8 @@
     err.hidden = true;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; err.hidden = false; input.focus(); return; }
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Joining\u2026';
-    var payload = { email: email, currentTool: '', source: path + '#lily-card', referrer: document.referrer || '', timestamp: new Date().toISOString(), userAgent: navigator.userAgent };
+    var payload = { email: email, currentTool: '', source: path + '#lily-card', referrer: document.referrer || '', timestamp: new Date().toISOString(), userAgent: navigator.userAgent,
+      website: (box.querySelector('#lyw-website') || {}).value || '', msOnPage: Math.round(performance.now()), client: 'lyniro-web-2' };
     fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (t) {

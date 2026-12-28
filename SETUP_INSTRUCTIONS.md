@@ -26,40 +26,8 @@ Estimated time: 5 minutes. You'll need a Google account.
 ```javascript
 // Lyniro waitlist receiver
 // Writes every submission as a new row in the active spreadsheet.
-function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    sheet.appendRow([
-      new Date(),                          // Timestamp (server)
-      data.email        || '',             // Email
-      data.currentTool  || '',             // Current Tool
-      data.source       || '',             // Source Page
-      data.referrer     || '',             // Referrer
-      data.userAgent    || ''              // User Agent
-    ]);
-
-    // Optional: send yourself an email each time someone signs up.
-    // Uncomment the two lines below and set NOTIFY_EMAIL to your address.
-    // var NOTIFY_EMAIL = 'you@lyniro.com';
-    // MailApp.sendEmail(NOTIFY_EMAIL, 'New Lyniro waitlist signup: ' + data.email, JSON.stringify(data, null, 2));
-
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: true }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-// Allows you to test the deployment in a browser by visiting the URL.
-function doGet() {
-  return ContentService
-    .createTextOutput('Lyniro waitlist webhook is alive.')
-    .setMimeType(ContentService.MimeType.TEXT);
-}
+// Use the current script in apps-script/waitlist.gs (bot filtering, Rejected tab).
+// Copy that whole file here.
 ```
 
 4. Click the floppy-disk save icon (or `Ctrl/Cmd + S`). Name the project `Lyniro Waitlist`.
@@ -151,3 +119,16 @@ Three commercial-intent posts are still missing and would be valuable next:
 The pillar guide on "VP of Customer Success" (role, responsibilities, KPIs) is the highest-leverage net-new content piece for capturing ICP awareness traffic.
 
 Run the SEO audit again in 90 days and we'll have real ranking data to grade against.
+
+
+### Updating the script (bot filtering, December 2026)
+
+`apps-script/waitlist.gs` keeps real signups in Sheet1 and moves likely bots to a "Rejected" tab with the reason:
+hidden trap field filled, not sent by the site's own form, submitted under 2.5 seconds after the page loaded, a fake
+browser signature, an invalid email, a Gmail address with 4 or more dots, or the same email again within 10 minutes.
+Every request still gets {"ok": true}.
+
+To update: Extensions → Apps Script, replace the code with `apps-script/waitlist.gs`, save, then Deploy →
+Manage deployments → edit (pencil) → Version: New version → Deploy. Editing the existing deployment keeps the same
+web app URL, so the site doesn't change. Do this only after the site version that sends `client: 'lyniro-web-2'`
+is live; until then real signups from the old page would land in Rejected (not lost, but not in the list).
