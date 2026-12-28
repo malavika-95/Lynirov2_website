@@ -16,6 +16,11 @@
   function push(ev, extra) { try { var o = { event: ev, video_location: path + '#card' }; for (var k in extra) o[k] = extra[k]; dl.push(o); } catch (e) {} }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // Existing site fix, for every reader: on phones, wide article tables scroll inside their own box instead of
+  // making the whole page scroll sideways.
+  var fix = document.createElement('style');
+  fix.textContent = '@media (max-width:720px){.post-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}}';
+  document.head.appendChild(fix);
   if (get('lyniro_joined')) return;
   var until = Number(get('lyniro_card_hidden_until') || 0);
   if (until && Date.now() < until) return;
@@ -82,10 +87,17 @@
     box.querySelector('.lyw-thumb').style.backgroundImage = 'url(/media/meet-lily-poster.jpg)';
     if (modal) document.body.appendChild(back);
     document.body.appendChild(box);
+    if (!modal) fitPanel();
     lastFocus = document.activeElement;
     requestAnimationFrame(function () { back.classList.add('on'); box.classList.add('on'); if (modal) box.querySelector('.lyw-x').focus({ preventScroll: true }); });
     push('lily_card_shown', { card_style: modal ? 'window' : 'panel' });
   }
+  // Phones: keep the panel exactly as wide as the visible screen, even if something on the page is wider.
+  function fitPanel() {
+    var vv = window.visualViewport; if (!vv || !box.isConnected || !phone.matches) return;
+    box.style.width = vv.width + 'px'; box.style.left = vv.offsetLeft + 'px'; box.style.right = 'auto';
+  }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', fitPanel); visualViewport.addEventListener('scroll', fitPanel); }
   // About one screen of reading, then the window.
   function onScroll() { if (scrollY >= innerHeight * SCREENS) show(); }
   window.addEventListener('scroll', onScroll, { passive: true });
