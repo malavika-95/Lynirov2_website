@@ -123,12 +123,17 @@ Run the SEO audit again in 90 days and we'll have real ranking data to grade aga
 
 ### Updating the script (bot filtering, December 2026)
 
-`apps-script/waitlist.gs` keeps real signups in Sheet1 and moves likely bots to a "Rejected" tab with the reason:
-hidden trap field filled, not sent by the site's own form, submitted under 2.5 seconds after the page loaded, a fake
-browser signature, an invalid email, a Gmail address with 4 or more dots, or the same email again within 10 minutes.
-Every request still gets {"ok": true}.
+`apps-script/waitlist.gs` keeps real signups in Sheet1 (same columns) and moves suspicious ones to a "Rejected" tab
+with the reason. Nothing is deleted.
+- Hidden trap field filled: Rejected, and the site is told ok (bots learn nothing; people can't see the field).
+- Same address within 10 minutes (Gmail dots and +tags ignored): not added twice; the site is told ok.
+- No browser signature or a quote-wrapped one (what the current bots send), under 2.5 seconds on a new page, or an
+  invalid email: Rejected, and the site is told it failed, so the visitor sees an error with hello@getlyniro.com
+  instead of a false confirmation.
+- The `client` marker is recorded only; it can be copied from the page, so it is never trusted on its own. Pages
+  opened before the update don't send it and are still accepted.
+- Every value is written as plain text (a leading = + - or @ can't run as a formula).
 
 To update: Extensions → Apps Script, replace the code with `apps-script/waitlist.gs`, save, then Deploy →
 Manage deployments → edit (pencil) → Version: New version → Deploy. Editing the existing deployment keeps the same
-web app URL, so the site doesn't change. Do this only after the site version that sends `client: 'lyniro-web-2'`
-is live; until then real signups from the old page would land in Rejected (not lost, but not in the list).
+web app URL, so the site doesn't change. It works with old and new pages, so the order doesn't matter.
