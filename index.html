@@ -1325,7 +1325,7 @@ function handleWaitlist(e) {
     if (!data || data.ok !== true) throw new Error('not confirmed');
     showOk();
     try { localStorage.setItem('lyniro_joined', '1'); } catch (err) {}   // hides the blog's Lily card for this reader
-    try { (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup_success', signup_page: payload.source }); } catch (err) {}
+    try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: 'waitlist_signup_success', signup_page: payload.source }, window.lyniroResourceContext ? window.lyniroResourceContext() : {})); } catch (err) {}
   }).catch(function () {
     if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Join early access'; }
     showError(email, tool, payload.source);
@@ -1446,5 +1446,6 @@ v.addEventListener('play',function(){if(!started){started=true;try{dl.push({even
 v.addEventListener('ended',function(){try{dl.push({event:'lily_video_complete'});}catch(e){}});})();
 </script>
 
+<script src="/blog/resource-conversion.js" defer></script>
 </body>
 </html>

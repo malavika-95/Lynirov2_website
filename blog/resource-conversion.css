@@ -1,0 +1,16 @@
+/* Inline, non-blocking resource links. Scoped to the two SEO articles. */
+.resource-box{background:#F5F8FF;border:1px solid #C9D8FF;border-radius:14px;padding:22px 24px;margin:0 0 30px;min-width:0;}
+.resource-box .resource-label{display:flex;align-items:center;gap:8px;color:#2451FF;font-size:13px;font-weight:700;margin:0 0 8px;}
+.post-body .resource-box h2{font-size:22px;line-height:1.3;margin:0 0 8px;border:0;padding:0;letter-spacing:-.35px;}
+.post-body .resource-box p{font-size:15px;line-height:1.65;margin:0 0 14px;}
+.resource-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;}
+.post-body .resource-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;padding:10px 14px;border-radius:9px;border:1px solid #2451FF;font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;box-sizing:border-box;}
+.post-body .resource-actions .resource-primary{background:#2451FF;color:#fff;}
+.post-body .resource-actions .resource-primary:hover{background:#1638D6;color:#fff;}
+.post-body .resource-actions .resource-secondary{background:#fff;color:#2451FF;}
+.resource-actions a:focus-visible{outline:3px solid #0A0F1E;outline-offset:3px;}
+.post-body .resource-box .resource-note{font-size:13px;color:#475569;margin:0 0 12px;}
+.post-body .resource-box .resource-related{border-top:1px solid #D9E3FF;padding-top:12px;margin:0;}
+.resource-compact{margin-top:24px;}
+.resource-compact .resource-actions{margin:0;}
+@media(max-width:480px){.resource-box{padding:17px 15px;}.resource-actions a{flex:1 1 100%;}.post-body .resource-box h2{font-size:20px;}}
