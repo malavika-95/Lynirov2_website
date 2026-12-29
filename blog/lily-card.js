@@ -161,7 +161,7 @@
         set('lyniro_joined', '1');
         box.querySelector('.lyw-join').innerHTML = '<div class="lyw-ok" role="status">&#10003; You\u2019re on the list. We\u2019ll email you when early access opens.</div>';
         box.querySelector('.lyw-later').textContent = 'Back to the article';
-        push('waitlist_signup_success', { signup_page: payload.source, watched_video: !!window.__lilyWatched });
+        push('waitlist_signup_success', Object.assign({ signup_page: payload.source, watched_video: !!window.__lilyWatched }, window.lyniroResourceContext ? window.lyniroResourceContext() : {}));
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Get early access';
